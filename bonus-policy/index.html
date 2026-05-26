@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+ <html> <head> <meta charset="utf-8"/> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta content="width=device-width, initial-scale=1.0" name="viewport"/> <meta content="yd1Py5aT0MK74zLcNnrKq0ffo12-yfnZfYWPAs96NAI" name="google-site-verification"/> <!--metatextblock--> <title>Bonus Policy</title> <meta content="https://info.overgear.com/bonus-policy" property="og:url"/> <meta content="Bonus Policy" property="og:title"/> <meta content="" property="og:description"/> <meta content="website" property="og:type"/> <link href="https://info.overgear.com/bonus-policy" rel="canonical"/> <!--/metatextblock--> <meta content="telephone=no" name="format-detection"/> <meta content="on" http-equiv="x-dns-prefetch-control"/> <link href="https://ws.tildacdn.com" rel="dns-prefetch"/> <link href="https://static.tildacdn.one" rel="dns-prefetch"/> <!--favicons--> <link href="https://static.tildacdn.one/tild3864-3961-4138-b438-366565313834/favicon.ico" rel="shortcut icon" type="image/x-icon"> <!--/favicons--> <!-- Assets -->  <link href="https://static.tildacdn.one/css/tilda-grid-3.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/ws/project5218026/tilda-blocks-page53294397.min.css?t=1779462786" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,700|Oswald:700&amp;subset=cyrillic,cyrillic-ext" rel="stylesheet" type="text/css"/>           <!-- Global Site Tag (gtag.js) - Google Analytics -->  </link></link></link>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-alias="bonus-policy" data-tilda-page-id="53294397" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="allrecords"> <!--header--> <header class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-id="25659862" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="t-header"> <div class="r t-rec t-rec_pt_0" data-animationappear="off" data-record-type="830" id="rec414193018" style="padding-top:0px; "> <!-- t830 --> <!-- @classes t-name t-name_xs t-descr t-descr_xs t-title t-text --> <div id="nav414193018marker"></div> <div class="t830" data-menu="yes" id="nav414193018"> <div class="t830__panel t830__panel_bg t830__panel_click t830__panel_close" style=""> <div class="t830__menu__content"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger t830__burger_mobile" type="button"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </button> <div class="t830__side"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger" style="" type="button"> <span style=""></span> <span style=""></span> <span style=""></span> <span style=""></span> </button> </div> </div> <div class="t830__panel-text t-descr t-descr_sm" style="">Help Center</div> </div> <div class="t830m__overlay"> <div class="t830m__overlay_bg" style=" "></div> </div> <div class="t830m t830m_bg t830m_close"> <div class="t830m__container"> <button aria-label="Закрыть меню" class="t830m__close-button t830m__close t830m__close_bg t830m_opened" type="button"> <div class="t830m__close_icon t830m__close_icon_none"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </div> </button> <div class="t830m__top t830m__top_addwrap"> <div class="t830m__wrap"> <div class="t830__logo__container"> <div class="t830__logo__content"> <a class="t830__logo" href=""> <img alt="Company" class="t830__logo__img" imgfield="img" src="https://static.tildacdn.one/tild6564-3164-4265-b337-346531653438/og-logo.png" style="max-width: 200px;"/> </a> </div> </div> <div class="t830m__menu"> <div class="t830m__list"> <div class="t830m__list-item"> <div class="t830m__list-title t830m__menu-item"> <a class="t830m__list-title-link t-menu__link-item t-descr" data-menu-item-number="1" href="">
+BACK TO OVERGEAR
+</a> </div> </div> <div class="t830m__list-item"> <div class="t830m__list-title t830m__list-title_toggle"> <div class="t830m__list-title-text t-descr t830m__list-title-text_color">
+Legal Information
+</div> </div> <div class="t830m__submenu"> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="1" href="https://info.overgear.com/legal/user-agreement">
+Terms and Conditions
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="2" href="https://info.overgear.com/legal/privacy-policy">
+Privacy Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="3" href="https://info.overgear.com/legal/contacts">
+Contact Us
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="4" href="https://info.overgear.com/legal/cookie-policy">
+Cookie Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="5" href="https://info.overgear.com/legal/refund-policy">
+Refund Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="6" href="https://info.overgear.com/legal/credential-on-file">
+Credential on File
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="7" href="https://info.overgear.com/bonus-policy">
+Bonus Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="8" href="https://info.overgear.com/dmca">
+DMCA
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="9" href="https://info.overgear.com/legal/content-moderation-policy">
+Content Moderation Policy
+</a> </div> </div> </div> </div> </div> </div> <div class="t830m__textwrapper"> <div class="t830m__text t-descr" field="text">Privacy</div> </div> </div> </div> </div> </div> <style>#rec414193018 .t830m{background-color:#1a1c3e;}#rec414193018 .t830m__close{background-color:#1a1c3e;}#rec414193018 .t830__panel{background-color:#1a1c3e;}@media screen and (max-width:1200px){#rec414193018 .t830m.t830m_bg{background-color:#1a1c3e;}#rec414193018 .t830m__close.t830m__close_bg{background-color:#1a1c3e;}#rec414193018 .t830__panel.t830__panel_bg{background-color:#1a1c3e;}}</style>   <style>#rec414193018 .t-menu__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;position:relative;}#rec414193018 .t-menu__link-item.t-active::after{content:'';position:absolute;left:0;-webkit-transition:all 0.3s ease;transition:all 0.3s ease;opacity:1;width:100%;height:100%;bottom:-0px;border-bottom:0px solid #0000FF;-webkit-box-shadow:inset 0px -1px 0px 0px #0000FF;-moz-box-shadow:inset 0px -1px 0px 0px #0000FF;box-shadow:inset 0px -1px 0px 0px #0000FF;}@media (hover:hover){#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:0.6 !important;}}#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):focus-visible{color:#ffffff !important;opacity:0.6 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menu__link-item,#rec414193018 .t-menu__link-item.t-active{opacity:1 !important;}}</style> <style>#rec414193018 .t-menusub__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;}#rec414193018 .t-menusub__link-item.t-active{color:#ffffff !important;}#rec414193018 .t-menusub__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:1 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menusub__link-item,#rec414193018 .t-menusub__link-item.t-active{opacity:1 !important;}}</style> <style> #rec414193018 .t830__panel-text{color:#9195d6;font-family:'Montserrat';font-weight:400;}#rec414193018 .t830__logo__text{color:#ffffff;font-weight:400;}@media screen and (min-width:480px){#rec414193018 .t830__logo__text{font-size:28px;}}#rec414193018 .t830m__list-title-text{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t830m__list-title-link{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t-menusub__link-item{font-size:14px;color:#9195d6;font-weight:500;}#rec414193018 .t830m__text{color:#9195d6;font-family:'Montserrat';}</style> <style> #rec414193018 .t830__logo{font-size:28px;color:#ffffff;font-weight:400;}</style> <style>#rec414193018 .t830m {box-shadow:0px 1px 3px rgba(0,0,0,0);}</style> </div> </header> <!--/header--> <div class="r t-rec t-rec_pt_90 t-rec_pb_15" data-record-type="60" id="rec784612908" style="padding-top:90px;padding-bottom:15px; "> <!-- T050 --> <div class="t050"> <div class="t-container t-align_left"> <div class="t-col t-col_12"> <div class="t050__title t-title t-title_xxl" field="title"><strong>OVERGEAR BONUS POLICY</strong></div> </div> </div> </div> <style> #rec784612908 .t050__uptitle{text-transform:uppercase;}#rec784612908 .t050__title{color:#ffffff;text-transform:uppercase;}@media screen and (min-width:900px){#rec784612908 .t050__title{font-size:44px;}}</style> </div> <div class="r t-rec t-rec_pt_0 t-rec_pb_45" data-record-type="106" id="rec784612909" style="padding-top:0px;padding-bottom:45px; "> <!-- T004 --> <div class="t004"> <div class="t-container"> <div class="t-col t-col_12"> <div class="t-text t-text_md" field="text">Last Updated: May 22, 2026<br/><br/><strong>1. General</strong><br/><strong>1.1. </strong>These Overgear Bonus Policies (hereinafter - “OG Bonus Policy”) set forth the rules under which Overgear provides a bonus system (“Bonus System”) to its Buyers.<br/><strong>1.2.</strong> Capitalized terms, used herein but not defined, have the meaning ascribed to them in the <a href="https://info.overgear.com/legal/user-agreement">Overgear Terms and Conditions</a> (the “Agreement”).<br/><strong>1.3.</strong> In the event of any conflicts between the OG Bonus Policy and the Agreement, the OG Bonus Policy shall prevail solely with respect to matters concerning the Bonus System. All other provisions are subject to the Agreement.<br/><strong>1.4.</strong> Overgear may occasionally adopt additional terms and conditions for specific events or promotions within its Bonus System. In case of such an adoption, it will be displayed on the Overgear Website or/and in a User's Overgear Profile. Users are responsible for familiarizing themselves with any additional provisions.<br/><strong>1.5.</strong> Should any provision of this OG Bonus Policy be held unenforceable, the remaining provisions shall remain valid and enforceable.<br/><strong>1.6.</strong> All issues not expressly addressed in this OG Bonus Policy (including but not limited to liability limitations, indemnifications, and dispute resolution) are governed by and subject to the Agreement.<br/><strong>1.7.</strong> This OG Bonus Policy is governed by and construed in accordance with the laws of the Republic of Cyprus. Any disputes arising out of or in connection with this OG Bonus Policy shall be resolved in accordance with the dispute resolution procedures set forth in the Agreement.<br/><strong>1.8.</strong> Nothing in this OG Bonus Policy shall limit or otherwise prejudice any non-waivable consumer rights granted under the laws of the Republic of Cyprus or the European Union. In the event of any conflict between this Policy and such mandatory consumer protection laws, those laws shall prevail.<br/><strong>1.9.</strong> If the law of a User’s country of residence provides more extensive consumer protection than the laws of the Republic of Cyprus, the User may be entitled to such mandatory protections. The applicable rules will be determined in accordance with private international law.. This OG Bonus Policy is not intended to restrict such inalienable rights.<br/><br/><strong>2. Definitions</strong><br/><strong>2.1. Overgear Bonus System</strong> (also referred to as <strong>“Bonus System”</strong>) - the set of rules and procedures by which Buyers are awarded Overgear Coins (“OG Coins”).<br/><strong>2.2. Bonus Account</strong> (also referred to as <strong>“OG Coins Wallet”</strong>) - an internal non-cash bonus record associated with a Buyer’s Profile and used solely within the Platform to reflect OG Coins awarded, used, expired, revoked or adjusted in accordance with this OG Bonus Policy.<br/>The Bonus Account is not a bank account, payment account, deposit account, electronic money account, stored-value facility, or any other regulated payment or financial product. OG Coins reflected in the Bonus Account may be used only within the Platform and only in accordance with this OG Bonus Policy.<br/><strong>2.3. Overgear Coin</strong> (also called <strong>“OG Coin”</strong> or <strong>“OG Coins”</strong>) - a non-cash promotional bonus unit awarded by Overgear under the Bonus System and reflected in the Buyer’s Bonus Account. OG Coins may be used only to reduce part of the purchase price of eligible Goods or Seller Services on the Platform, subject to this OG Bonus Policy and applicable conditions.<br/>OG Coins are not legal tender, electronic money, a payment instrument, a stored-value product, or a monetary claim against Overgear.<br/><strong>2.4. Overgear Cashback</strong> (also referred to as <strong>“OG Cashback”</strong>) - a reward granted to Buyers in the form of OG Coins for purchasing Goods and Services on the Platform. The awarded OG Coins are credited to the Buyer’s Bonus Account. OG Cashback is awarded for orders of any type of Goods and applied to the total payment amount minus any discounts and payments made with OG Coins.<br/><strong>2.5. Special Campaign</strong> (also referred to as <strong>“Campaign”</strong>) - a time-limited initiative introduced by Overgear and designed to boost User engagement, increase participation or achieve specific business objectives, such as increasing sales, User registrations, or retention. Once the Campaign ends, any associated provisions may no longer apply unless explicitly extended or modified by Overgear.<br/><br/><strong>3. Bonus Account and OG Coins</strong><br/><strong>3.1.</strong> Overgear automatically opens and maintains a Bonus Account for every User upon registration at the Platform as a Buyer. The Bonus Account is available in the Buyer's Profile.<br/><strong>3.2.</strong> The Buyer may accumulate OG Coins, including OG Coins acquired as OG Cashback and use them for partial payment on the Platform under Section 4 of this OG Bonus Policy.<br/><strong>3.3.</strong> For the sole purpose of calculating the maximum discount or partial price reduction available on eligible purchases, Overgear may apply an internal reference value to OG Coins displayed in the Buyer’s Profile. Such internal reference value is used only within the Platform and does not mean that OG Coins have cash value, monetary value outside the Platform, or may be redeemed, exchanged, withdrawn or transferred.<br/><strong>3.4.</strong> Overgear may determine, from time to time, the internal rules for calculating, displaying, awarding and applying OG Coins, including where a Buyer changes the currency settings in their Profile. Any such calculation is for Platform administration and bonus calculation purposes only and does not constitute currency exchange, money conversion, electronic money issuance, or any regulated payment service. Changing a Profile’s currency may increase or decrease the Buyer’s OG Coins in the Bonus Account, based on the applicable Overgear exchange rate at the time.<br/><strong>3.5.</strong> Buyers may receive OG Coins under various circumstances, including but not limited to:<br/><strong>3.5.1. Purchase-Related or Account-Related Bonuses:</strong> where permitted by Overgear’s current promotional rules, Overgear may award OG Coins in connection with eligible purchases, approved refund amounts reflected in the Buyer’s Profile for use on the Platform, promotional campaigns, or other qualifying account-related events. The percentage or amount of OG Coins awarded may vary based on purchase size, currency settings, Rank, promotional conditions, internal thresholds, or other factors determined by Overgear. The specific deposit bonus rates by Rank are detailed on the <a href="https://loyalty.overgear.com/ranks">https://loyalty.overgear.com/ranks</a>. Overgear reserves the right to modify or discontinue any deposit-based bonus program at any time without prior notice. <br/><strong>3.5.2. Special Campaigns:</strong> Overgear may grant OG Coins for participation in campaigns aimed at enhancing user engagement or meeting business objectives.<br/><strong>3.5.3. Promotional Events and Loyalty Programs:</strong> This includes receiving OG Cash back for purchases made with real money or other promotions as determined by Overgear.<br/><strong>3.5.4. Other Circumstances:</strong> As solely determined by Overgear.<br/><strong>3.5.5.</strong> In addition to the deposit-related bonuses and OG Cashback described above, Overgear may also award OG Coins for other qualifying events, such as birthday rewards (“Birthday Points”), social media engagement, referral promotions, or writing verified reviews (e.g., on Trustpilot). The specific conditions and amounts for these bonuses may vary based on the User’s Rank or other factors determined solely by Overgear.<br/><strong>3.6.</strong> The Buyers are entitled to get OG Cashback, starting at a minimum rate of 1% (one percent). This rate increases progressively based on the Buyer’s Rank, up to a maximum of 5% (five percent). Because a Buyer’s Rank (and other relevant conditions) may change over time, the OG Cashback percentage shown at the moment of order placement is considered preliminary. The final OG Cashback rate is determined at the time the deal is completed. OG Cashback is calculated on the final purchase amount, minus any discounts or OG Coins applied.<br/><br/><strong>4. Policy of OG Coins Usage by the Users</strong><br/><strong>4.1.</strong> OG Coins are strictly for use within the Overgear Platform and cannot be refunded, exchanged for real money, or transferred to other Users. <br/><strong>4.2.</strong> The Buyer may use OG Coins to partially pay for the Goods and Seller Services offered by the Seller on the Platform. At the same time, the limits of partial payment with OG Coins also depend on the type of Goods and Seller Services in question, namely:<br/><strong>4.2.1. </strong>The percentage of the purchase price for Goods and Seller Services that a Buyer can pay using OG Coins ranges from 15% (fifteen percent) to 50% (fifty percent), depending on the Buyer’s Rank or such other conditions as Overgear may determine.<br/><strong>4.2.2.</strong> OG Coins may be used in other ways explicitly prescribed on the Platform or in the OG Bonus Policy.<br/><strong>4.3.</strong> The Buyer is not entitled to use the OG Coins to purchase items already subject to discounts, sales, or other special offers, unless Overgear explicitly allows it in specific promotions.<br/><strong>4.4.</strong> The Buyer is not entitled to and agrees not to withdraw and transfer OG Coins from their Bonus Account except as expressly and exceptionally permitted by Overgear. OG Coins cannot be transferred to other Buyers' Bonus Accounts.<br/><strong>4.5. </strong>OG Coins typically expire 180 (one hundred eighty) calendar days after they are credited to the Buyer’s Bonus Account if not used. However, certain Overgear promotions or specific conditions under which OG Coins are awarded may specify a shorter expiration period. Any OG Coins remaining unused after the applicable expiration period are forfeited and removed from the Buyer’s Bonus Account.<br/><strong>4.6.</strong> The Buyer unconditionally accepts the provisions of this OG Bonus Policy mentioned herein by using OG Coins for partial payment.<br/><strong>4.7.</strong> OG Coins do not constitute legal tender, have no inherent monetary value, and cannot be exchanged for fiat currency or other forms of payment outside the Overgear Platform. Buyers shall not be entitled to claim a cash refund or reimbursement for any unused OG Coins.<br/><br/><strong>5. Overgear rights regarding the Bonus System and OG Coins</strong><br/><strong>5.1. </strong>Overgear is fully entitled to adopt specially designed conditions for OG Coins crediting to its Buyers considering the history of their transactions, the type of activity of the Buyer on the Platform, and the amount and frequency of their purchases.<br/><strong>5.2. </strong>Overgear, at its sole discretion, is entitled to restrict, cancel, or deprive a Buyers OG Coins if:<br/><strong>5.2.1.</strong> The Buyer is suspected of fraudulent actions or abuse involving the usage of OG Coins for payment (e.g., exploiting bugs, artificially inflating usage);<br/><strong>5.2.2.</strong> The Buyer violates any provision of this OG Bonus Policy or other Overgear rules, terms etc.;<br/><strong>5.2.3.</strong> The Buyer fails to submit any information/documents required by Overgear to verify the Buyer's identity (KYC/EKYC);<br/><strong>5.2.4.</strong> The Buyer received OG Coins due to a technical error. At the same time, Overgear will reasonably endeavor to detect any errors and inform its Buyers as soon as reasonably practicable if they occur.<br/><strong>5.3.</strong> Users have the right to appeal any decision by Overgear regarding the restriction, cancellation, or limitation of OG Coins by contacting Customer Support. However, Overgear’s final determination shall be binding.<br/><strong>5.4.</strong> Overgear reserves the right to forfeit any OG Coins in the Buyer’s Bonus Account if they remain unused by the expiry date specified in Clause 4.5.<br/><strong>5.5.</strong> Overgear's decisions concerning all aspects of the Bonus System shall be final and binding upon all Users.<br/><strong>5.6.</strong> Overgear is entitled to extend, prematurely withdraw, change, alter, or modify any part of this OG Bonus Policy at its sole discretion as may be required given business exigencies, changes by regulatory authority, and statutory changes. Any changes take effect upon posting, unless otherwise indicated.<br/><strong>5.7.</strong> Overgear may terminate the Bonus System anytime without providing any reason or justification. Users shall not be entitled to claim damages or compensation due to such termination.<br/><strong>5.8. </strong>Any amendments to this OG Bonus Policy will not have retroactive effect on already credited and unexpired OG Coins or on rights a User has duly exercised before the effective date of such amendments, except where required by mandatory provisions of law.<br/><strong>5.9.</strong> Any liability of Overgear concerning the Bonus System (including the issuance, usage, or revocation of OG Coins) is governed by the limitation of liability clauses and exclusions set forth in the Agreement. Users acknowledge that Overgear shall not be liable for any indirect, incidental, or consequential damages arising out of or related to participation in the Bonus System.<br/><br/><strong>6. Rank and Rank Benefits</strong><br/><strong>6.1. Definitions</strong><br/><strong>6.1.1. Rank</strong> (also referred to as <strong>“Rank”</strong>) - a tiered, non-transferable status assigned to a User based on Overgear’s proprietary evaluation of certain criteria, including but not limited to the User’s activity level, total purchases, interactions on the Platform, and other engagement metrics. Ranks are determined at Overgear’s discretion, typically based on the User’s total activity, purchase volume, or other qualifying criteria during the preceding 365 (three hundred and sixty-five) days. These Ranks may be recalculated once every 24 (twenty-four) hours and displayed in the User’s Overgear Profile. For detailed information about current Rank thresholds, benefits, and how they are earned or lost, please refer to <a href="https://loyalty.overgear.com/ranks">https://loyalty.overgear.com/ranks.</a><br/><strong>6.1.2. Rank Benefits</strong> - privileges and features associated with a specific Rank, intended solely for the User’s personal benefit. Rank Benefits are non-transferable, non-assignable, and may not be sold or gifted to any third party. An updated list of possible Rank Benefits, along with any relevant conditions, is available at <a href="https://loyalty.overgear.com/ranks">https://loyalty.overgear.com/ranks. </a><br/><strong>6.2. Rank Benefits</strong><br/><strong>6.2.1.</strong> Rank Benefits may include, but are not limited to, adjusted OG Cashback rates (ranging from 1% (one percent) to 5% (five percent)), the ability to pay up to 50% (fifty percent) of a purchase with OG Coins, priority access to limited-time offers, exclusive discounts, customizable bundles, priority order fulfillment or other enhancements as determined by Overgear. Certain Ranks may also allow Users to save chat sessions with boosters or enjoy other enhancements as determined by Overgear. The exact scope and value of such benefits, including any additional perks, are published at <a href="https://loyalty.overgear.com/ranks">https://loyalty.overgear.com/ranks.</a><br/><strong>6.2.2.</strong> Certain Rank Benefits may require meeting specific eligibility conditions, may be time-limited, or be subject to additional terms and conditions as determined by Overgear. Overgear also reserves the right to announce special or promotional campaigns from time to time; the specific terms of such campaigns, including any temporary Rank modifications or bonus rewards, will be made available at the time of each announcement.<br/><strong>6.3. Restrictions</strong><br/><strong>6.3.1.</strong> Users are prohibited from artificially or fraudulently influencing their Rank (e.g., via unauthorized multiple Accounts, automated tools, or other deceptive practices). If Overgear detects such activity, it may revoke the User’s Rank, withdraw some or all Rank Benefits, and impose sanctions under the Agreement (including Profile termination).<br/><strong>6.4. Amendments and Termination</strong><br/><strong>6.4.1.</strong> Overgear reserves the right to amend, modify, or update its Rank criteria and structure, as well as the nature, scope, and availability of Rank Benefits, at any time without prior notice. Such changes may be applied prospectively or retroactively at Overgear’s discretion.<br/><strong>6.4.2. </strong>Overgear reserves the right, at any time and for any reason, to adjust, suspend, or terminate Ranks or Rank Benefits in whole or in part at its sole discretion without prior notice. Users acknowledge and accept that Overgear’s determination shall be final, and Overgear shall not be liable for any losses resulting from such adjustments.<br/><br/><strong>7. Special Campaigns</strong><br/><strong>7.1. </strong>From time to time, Overgear may launch Special Campaigns or promotions. Each Special Campaign will operate solely during the timeframe and under the specific conditions set forth in its respective Overgear announcement. Overgear reserves the right to amend, terminate, or otherwise modify any Special Campaign at any time without prior notice.<br/><strong>7.2.</strong> In the event of any conflict between the provisions of a Special Campaign and the general terms of this Bonus Policy, the provisions of the Special Campaigns shall prevail for the duration of that Special Campaign.<br/><strong>7.3.</strong> Overgear shall not be held responsible for technical issues or interruptions preventing Users from earning or using OG Coins during Special Campaigns.<br/><strong>7.4. </strong>Overgear reserves the right to collect and analyze User data to assess the effectiveness in boosting engagement, sales, and User satisfaction during Special Campaigns. This data may include, but is not limited to, tracking User interactions, purchase history, and redemption patterns for OG Coins during Special Campaigns.<br/><br/><strong>8. Miscellaneous </strong><br/><strong>8.1.</strong> Overgear processes all Personal Data collected through the Bonus System in accordance with the General Data Protection Regulation (GDPR) and all applicable local data protection laws. For further details on how your Personal Data is processed, please refer to our <a href="https://info.overgear.com/legal/privacy-policy">Privacy Policy</a> available on our Website. Users may exercise their rights to access, rectify, or erase their Personal Data by contacting <strong>support@overgear.com.</strong> Requests will be processed within 30 (thirty) days, subject to applicable legal requirements.<br/><strong>8.2.</strong> If a User’s OG Coins are restricted or removed under suspicion of abuse, the User has the right to submit an appeal to Overgear’s Customer Support by contacting <strong>support@overgear.com.</strong> Overgear undertakes to provide a decision within 15 (fifteen) business days, indicating reasons for its decision unless otherwise required by the law.<br/><br/><em>By using the Overgear Platform and participating in the OG Bonus System, you acknowledge that you have read, understood, and agree to this OG Bonus Policy and the Overgear Terms and Conditions. Nothing in this Policy shall limit any non-waivable consumer rights afforded under applicable law.</em></div> </div> </div> </div> <style> #rec784612909 .t-text{font-size:14px;color:#b3b6f5;font-family:'Montserrat';font-weight:400;}</style> </div> </div> <!--/allrecords--> <!-- Stat -->  
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body> </html>

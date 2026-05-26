@@ -1,0 +1,26 @@
+# Local archives and deployment packages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Local logs and temp output
+*.log
+*.tmp
+*.bak
+restore_index_tmp/
+
+# Credentials and local machine configs
+.env
+.env.*
+mcp_config.json
+*.pem
+*.key
+
+# OS/editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

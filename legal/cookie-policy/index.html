@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+ <html> <head> <meta charset="utf-8"/> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta content="width=device-width, initial-scale=1.0" name="viewport"/> <meta content="yd1Py5aT0MK74zLcNnrKq0ffo12-yfnZfYWPAs96NAI" name="google-site-verification"/> <!--metatextblock--> <title>Cookie Policy</title> <meta content="https://info.overgear.com/legal/cookie-policy" property="og:url"/> <meta content="Cookie Policy" property="og:title"/> <meta content="" property="og:description"/> <meta content="website" property="og:type"/> <link href="/legal/cookie-policy" rel="canonical"/> <!--/metatextblock--> <meta content="telephone=no" name="format-detection"/> <meta content="on" http-equiv="x-dns-prefetch-control"/> <link href="https://ws.tildacdn.com" rel="dns-prefetch"/> <link href="https://static.tildacdn.one" rel="dns-prefetch"/> <!--favicons--> <link href="https://static.tildacdn.one/tild3864-3961-4138-b438-366565313834/favicon.ico" rel="shortcut icon" type="image/x-icon"> <!--/favicons--> <!-- Assets -->  <link href="https://static.tildacdn.one/css/tilda-grid-3.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/ws/project5218026/tilda-blocks-page25659644.min.css?t=1779459207" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,700|Oswald:700&amp;subset=cyrillic,cyrillic-ext" rel="stylesheet" type="text/css"/>           <!-- Global Site Tag (gtag.js) - Google Analytics -->  </link></link></link>
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-alias="legal/cookie-policy" data-tilda-page-id="25659644" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="allrecords"> <!--header--> <header class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-id="25659862" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="t-header"> <div class="r t-rec t-rec_pt_0" data-animationappear="off" data-record-type="830" id="rec414193018" style="padding-top:0px; "> <!-- t830 --> <!-- @classes t-name t-name_xs t-descr t-descr_xs t-title t-text --> <div id="nav414193018marker"></div> <div class="t830" data-menu="yes" id="nav414193018"> <div class="t830__panel t830__panel_bg t830__panel_click t830__panel_close" style=""> <div class="t830__menu__content"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger t830__burger_mobile" type="button"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </button> <div class="t830__side"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger" style="" type="button"> <span style=""></span> <span style=""></span> <span style=""></span> <span style=""></span> </button> </div> </div> <div class="t830__panel-text t-descr t-descr_sm" style="">Help Center</div> </div> <div class="t830m__overlay"> <div class="t830m__overlay_bg" style=" "></div> </div> <div class="t830m t830m_bg t830m_close"> <div class="t830m__container"> <button aria-label="Закрыть меню" class="t830m__close-button t830m__close t830m__close_bg t830m_opened" type="button"> <div class="t830m__close_icon t830m__close_icon_none"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </div> </button> <div class="t830m__top t830m__top_addwrap"> <div class="t830m__wrap"> <div class="t830__logo__container"> <div class="t830__logo__content"> <a class="t830__logo" href=""> <img alt="Company" class="t830__logo__img" imgfield="img" src="https://static.tildacdn.one/tild6564-3164-4265-b337-346531653438/og-logo.png" style="max-width: 200px;"/> </a> </div> </div> <div class="t830m__menu"> <div class="t830m__list"> <div class="t830m__list-item"> <div class="t830m__list-title t830m__menu-item"> <a class="t830m__list-title-link t-menu__link-item t-descr" data-menu-item-number="1" href="">
+BACK TO OVERGEAR
+</a> </div> </div> <div class="t830m__list-item"> <div class="t830m__list-title t830m__list-title_toggle"> <div class="t830m__list-title-text t-descr t830m__list-title-text_color">
+Legal Information
+</div> </div> <div class="t830m__submenu"> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="1" href="https://info.overgear.com/legal/user-agreement">
+Terms and Conditions
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="2" href="https://info.overgear.com/legal/privacy-policy">
+Privacy Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="3" href="https://info.overgear.com/legal/contacts">
+Contact Us
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="4" href="https://info.overgear.com/legal/cookie-policy">
+Cookie Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="5" href="https://info.overgear.com/legal/refund-policy">
+Refund Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="6" href="https://info.overgear.com/legal/credential-on-file">
+Credential on File
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="7" href="https://info.overgear.com/bonus-policy">
+Bonus Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="8" href="https://info.overgear.com/dmca">
+DMCA
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="9" href="https://info.overgear.com/legal/content-moderation-policy">
+Content Moderation Policy
+</a> </div> </div> </div> </div> </div> </div> <div class="t830m__textwrapper"> <div class="t830m__text t-descr" field="text">Privacy</div> </div> </div> </div> </div> </div> <style>#rec414193018 .t830m{background-color:#1a1c3e;}#rec414193018 .t830m__close{background-color:#1a1c3e;}#rec414193018 .t830__panel{background-color:#1a1c3e;}@media screen and (max-width:1200px){#rec414193018 .t830m.t830m_bg{background-color:#1a1c3e;}#rec414193018 .t830m__close.t830m__close_bg{background-color:#1a1c3e;}#rec414193018 .t830__panel.t830__panel_bg{background-color:#1a1c3e;}}</style>   <style>#rec414193018 .t-menu__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;position:relative;}#rec414193018 .t-menu__link-item.t-active::after{content:'';position:absolute;left:0;-webkit-transition:all 0.3s ease;transition:all 0.3s ease;opacity:1;width:100%;height:100%;bottom:-0px;border-bottom:0px solid #0000FF;-webkit-box-shadow:inset 0px -1px 0px 0px #0000FF;-moz-box-shadow:inset 0px -1px 0px 0px #0000FF;box-shadow:inset 0px -1px 0px 0px #0000FF;}@media (hover:hover){#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:0.6 !important;}}#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):focus-visible{color:#ffffff !important;opacity:0.6 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menu__link-item,#rec414193018 .t-menu__link-item.t-active{opacity:1 !important;}}</style> <style>#rec414193018 .t-menusub__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;}#rec414193018 .t-menusub__link-item.t-active{color:#ffffff !important;}#rec414193018 .t-menusub__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:1 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menusub__link-item,#rec414193018 .t-menusub__link-item.t-active{opacity:1 !important;}}</style> <style> #rec414193018 .t830__panel-text{color:#9195d6;font-family:'Montserrat';font-weight:400;}#rec414193018 .t830__logo__text{color:#ffffff;font-weight:400;}@media screen and (min-width:480px){#rec414193018 .t830__logo__text{font-size:28px;}}#rec414193018 .t830m__list-title-text{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t830m__list-title-link{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t-menusub__link-item{font-size:14px;color:#9195d6;font-weight:500;}#rec414193018 .t830m__text{color:#9195d6;font-family:'Montserrat';}</style> <style> #rec414193018 .t830__logo{font-size:28px;color:#ffffff;font-weight:400;}</style> <style>#rec414193018 .t830m {box-shadow:0px 1px 3px rgba(0,0,0,0);}</style> </div> </header> <!--/header--> <div class="r t-rec t-rec_pt_90 t-rec_pb_15" data-record-type="60" id="rec414189889" style="padding-top:90px;padding-bottom:15px; "> <!-- T050 --> <div class="t050"> <div class="t-container t-align_left"> <div class="t-col t-col_12"> <div class="t050__title t-title t-title_xxl" field="title"><strong>OVERGEAR COOKIE POLICY</strong></div> </div> </div> </div> <style> #rec414189889 .t050__uptitle{text-transform:uppercase;}#rec414189889 .t050__title{color:#ffffff;text-transform:uppercase;}@media screen and (min-width:900px){#rec414189889 .t050__title{font-size:44px;}}</style> </div> <div class="r t-rec t-rec_pt_0 t-rec_pb_60" data-record-type="106" id="rec414189890" style="padding-top:0px;padding-bottom:60px; "> <!-- T004 --> <div class="t004"> <div class="t-container"> <div class="t-col t-col_12"> <div class="t-text t-text_md" field="text">Last updated: May 22, 2026<br/><br/><strong>What are Cookies?</strong><br/>Cookies are small text files containing data fragments stored on your computer, tablet, or mobile phone (hereinafter “device”). When you visit Overgear Websites, these cookies can store and restore user-specific information such as usernames, preferences, and other settings. Overgear uses cookies to identify your device and browser, improve our service quality, and enhance your User experience.<br/><br/><strong>Definitions</strong><br/><ul><li data-list="bullet"><strong>Personal Data (Personal Information)</strong> – Any information relating to an identified or identifiable natural person. Examples include your name, contact details (e.g., email address, phone number), IP address, and location data.</li><li data-list="bullet"><strong>Usage Data</strong> – Information collected automatically such as IP addresses, browser types, operating systems, URLs, page visit times, device identifiers, and browsing data.</li><li data-list="bullet"><strong>Data Controller</strong> – The entity (OVERGEAR LIMITED) determining the purposes and means of Personal Data processing.</li><li data-list="bullet"><strong>Data Processor</strong> – An entity processing Personal Data on behalf of the Controller.</li><li data-list="bullet"><strong>Tracker</strong> – Technologies (Cookies, web beacons, scripts) used for tracking and storing data on User devices.</li><li data-list="bullet"><strong>Consent</strong> – A freely given, specific, informed and unambiguous indication of the User’s wishes by which the User agrees to the use of non-essential Cookies or similar tracking technologies, where such consent is required by applicable law.</li><li data-list="bullet"><strong>Cookie Preferences</strong> – The User’s choices regarding the use of non-essential Cookies, including analytics, statistics, product analytics, marketing, advertising, personalization or similar tracking technologies.</li><li data-list="bullet"><strong>User</strong> – Any individual who accesses, registers, or uses services, content, or functionality provided by the Overgear Platform.</li></ul><strong>Types of Cookies We Use</strong><br/><strong>Necessary Cookies</strong><br/>Required for the basic operation, security and functionality of the Website and Platform. They may be used for authentication, session management, security, fraud prevention, load balancing, remembering privacy choices, and enabling core Platform features. These Cookies do not require consent where they are strictly necessary for providing the Website or Services requested by the User.<br/><br/><strong>Functional Cookies (Processes)</strong><br/>These cookies support Website functionality, including opening modal windows, using filters, and accessing applications. Blocking these cookies may affect Website functionality.<br/><br/><strong>Session Cookies</strong><br/>These cookies help identify technical errors encountered by Users during their visits, enabling us to quickly address and resolve such issues.<br/><br/><strong>Analytics, Product Analytics &amp; Statistics Cookies</strong><br/>These Cookies and similar tracking technologies collect information about how Users interact with the Website and Platform, including pages visited, session duration, clicks, navigation patterns, technical events, device information, browser information, pseudonymous identifiers, account-linked identifiers where applicable, session identifiers, performance metrics, feature usage, funnel events, error events, feature flag events and aggregated usage trends.<br/>We use this information to understand Website and Platform performance, improve the User experience, measure feature usage, diagnose technical issues, perform funnel and conversion analysis, detect technical anomalies, support error tracking, test and manage feature flags, and optimize our Services.<br/>Analytics and product analytics tools may include:<br/><ul><li data-list="bullet"><strong>Google Analytics 4 (GA4):</strong> website and app analytics, including aggregated usage data, events and performance metrics.</li><li data-list="bullet"><strong>Self-hosted PostHog:</strong> product analytics and event-based analytics, including pseudonymous identifiers, account-linked identifiers where applicable, technical data, event history, feature usage, URLs or paths visited, feature flag events, error tracking data and approximate location derived from IP address. Where PostHog is self-hosted, analytics data is stored and processed on infrastructure controlled by Overgear or its authorised hosting providers.</li><li data-list="bullet"><strong>Mixpanel:</strong> product analytics and User interaction analytics.</li><li data-list="bullet"><strong>Hotjar:</strong> heatmaps, session recordings where enabled, clicks, scrolling behavior and UX analytics, subject to applicable privacy settings, masking and anonymization features.</li></ul>Depending on the User’s location and applicable law, certain analytics and product analytics technologies may be enabled by default under an opt-out model, while in other jurisdictions they will be used only after the User has provided consent.<br/><br/><strong>Communication and Support Cookies</strong><br/>These Cookies and similar technologies support customer communication, live chat, support messaging, order-related communications, and interaction with customer support tools. They may be used to remember chat sessions, connect Users with Customer Support, identify returning Users, route support requests, and maintain communication history.<br/>Such technologies may be provided by Overgear or by customer support and messaging providers, including Intercom or similar tools.<br/><br/><strong>Preferences Cookies</strong><br/>These cookies store preferences such as country, language, display resolution, time zone, and currency settings, enhancing your browsing experience. Removing or blocking these cookies may reduce Website usability.<br/><br/><strong>Marketing Cookies</strong><br/>Used to analyze marketing effectiveness and deliver personalized advertising aligned with User interests. Third-party advertising services include <strong>Google Ads, Facebook Ads, Bing Ads, and Red Tracker.</strong><br/>Marketing, advertising, retargeting, personalization and similar tracking technologies may be subject to stricter consent or opt-out requirements depending on the User’s location and applicable law.<br/>Where required by applicable law, such technologies will be used only after the User has provided consent or, where an opt-out model is permitted, only after the User has been given clear information and an effective opportunity to opt out.<br/><br/><strong>How does Overgear use your Cookies?</strong><br/><ul><li data-list="bullet">To facilitate secure and rapid login sessions.</li><li data-list="bullet">Enhance Account security and notify you of suspicious activity.</li><li data-list="bullet">Understand User interests to personalize and improve our Services.</li><li data-list="bullet">Measure advertising effectiveness and performance analysis.</li><li data-list="bullet">Store and respect your Cookie Preferences, consent choices and opt-out settings.</li><li data-list="bullet">Support customer communication, live chat and order-related messaging.</li><li data-list="bullet">Detect, prevent and investigate fraud, abuse, security incidents and technical issues.</li><li data-list="bullet">Perform analytics, product analytics, attribution, marketing measurement and campaign optimization, subject to applicable consent requirements.</li><li data-list="bullet">Measure feature usage, diagnose technical issues, perform funnel analysis and improve the Website and Platform experience.</li></ul><strong>Internal Management and Automation Tools </strong><br/>Overgear may use internal management, dashboard, workflow automation, customer support, CRM, product analytics and operational tools to administer the Platform, support Users, manage orders, investigate disputes, monitor performance, and improve internal processes.<br/>Such tools may include Retool, Salesforce, Intercom, self-hosted PostHog, Make / Celonis, Datadog or similar tools or service providers. Where these tools process Personal Data, such processing is limited to internal administrative, operational, support, security, compliance, analytics, product analytics or troubleshooting purposes and is subject to appropriate contractual, technical and organisational safeguards.<br/><br/><strong>Managing Cookies and Revoking Consent</strong><br/>Where required by applicable law, we will request your consent before using non-essential Cookies or similar tracking technologies, including certain analytics, statistics, product analytics, marketing, advertising, personalization, session recording, feature usage, or similar technologies.<br/>You can manage your Cookie Preferences through the cookie banner, cookie preference center, browser settings, device settings, or other tools made available on the Website. You can withdraw or change your consent at any time.<br/>Non-essential analytics and product analytics tools, including self-hosted PostHog where applicable, should not be loaded or should not store non-essential identifiers before the User has provided the required consent, unless an exemption applies under applicable law.<br/>You can also block, delete, or disable cookies through your browser or device settings. Please note that blocking or disabling certain Cookies may affect Website functionality, security, personalization, analytics, product analytics, or convenience.<br/>The consent and preference options available to Users may vary depending on the User’s location, applicable law, and the type of Cookies or tracking technologies used.<br/>Where applicable law permits an opt-out model, certain analytics Cookies or similar technologies may be enabled by default, provided that Users are given clear information and an effective opportunity to opt out.<br/>Where prior consent is required by applicable law, non-essential Cookies and similar tracking technologies will be used only after such consent has been obtained.<br/>For your convenience, here are some helpful links on how to manage your cookie preferences:<br/><ul><li data-list="bullet"><a href="https://support.google.com/">Google Chrome</a></li><li data-list="bullet"><a href="https://support.mozilla.org/">Mozilla Firefox</a></li><li data-list="bullet"><a href="https://support.apple.com/">Apple Safari</a></li><li data-list="bullet"><a href="https://support.microsoft.com/">Microsoft Edge</a></li></ul>Note that blocking cookies may limit functionality and convenience on the Website.<br/><br/><strong>Geo-Based Cookie and Tracking Settings</strong><br/>Overgear may apply different cookie consent, preference management and opt-out settings depending on the User’s location and applicable law.<br/>For Users located in jurisdictions where prior consent is required for non-essential Cookies or similar tracking technologies, Overgear will request consent before using such technologies, unless an exemption applies under applicable law.<br/>For Users located in jurisdictions where an opt-out model is permitted, Overgear may use certain analytics, advertising, product analytics or similar technologies by default, provided that Users are given clear information and an effective opportunity to opt out.<br/>The specific categories of Cookies or tracking technologies enabled by default may vary depending on the User’s location, applicable law, and Overgear’s internal compliance settings. For example, in certain jurisdictions Overgear may enable analytics Cookies by default while keeping advertising, retargeting, personalization or similar technologies disabled until the User makes a choice.<br/>Where required by applicable law, including applicable U.S. state privacy laws and other privacy laws, Overgear will provide mechanisms to opt out of the sale or sharing of Personal Data, targeted advertising, profiling, direct marketing or similar processing activities, and will honor applicable opt-out preference signals where required.<br/>Users may manage or change their Cookie Preferences at any time through the cookie banner, cookie preference center, browser settings, device settings, or other tools made available on the Website.<br/><br/><strong>U.S. State Privacy Choices</strong><br/>For Users located in certain U.S. states where applicable privacy laws provide rights to opt out of the sale or sharing of Personal Data, targeted advertising, profiling, or similar processing activities, Overgear may provide a “Your Privacy Choices”, “Do Not Sell or Share My Personal Information”, or similar mechanism.<br/>Where required by applicable law, Overgear will honor applicable opt-out preference signals, including Global Privacy Control or other legally recognized universal opt-out mechanisms.<br/><br/><strong>Interaction with External Social Networks and Platforms</strong><br/>Our Website may integrate external social networks (e.g., Facebook). Interaction with these platforms is subject to their respective privacy policies and settings.<br/><br/><strong>Advertising and Behavioral Targeting</strong><br/>We may use advertising, attribution and behavioral targeting technologies to measure campaign performance, understand advertising effectiveness, build or exclude advertising audiences, and display relevant ads based on User interests and interactions with the Website.<br/>Where required by applicable law, such technologies will be used only with your consent. You may manage or withdraw your consent through the cookie banner, cookie preference center, browser settings, device settings, or opt-out mechanisms offered by third-party advertising providers.<br/>Please note that opting out of personalized advertising does not necessarily mean that you will stop seeing ads. It means that the ads you see may be less relevant to your interests.<br/><br/><strong>Payment Handling</strong><br/>Payments, refunds and payouts on the Platform are processed through authorised third-party payment service providers, acquiring banks, payout providers or other payment partners. Overgear may process limited payment-related information necessary for order administration, refunds, chargebacks, reconciliation, fraud prevention and compliance.<br/>Sensitive payment authentication data, such as CVV/CVC codes, is not stored by Overgear. Full card numbers, cardholder credentials and sensitive payment authentication data are processed by certified third-party payment providers, where applicable, in accordance with PCI DSS requirements, payment provider rules and applicable law.<br/><br/><strong>Data Processing Locations</strong><br/>Overgear is registered in the Republic of Cyprus. Overgear uses trusted hosting, cloud, backup, infrastructure and technical service providers to operate, secure, monitor and maintain the Website and Platform.<br/>Such providers may include OVH, DigitalOcean, Contabo, UltaHost, AWS for backup and disaster recovery purposes, and other authorised hosting, cloud, backup or infrastructure providers used by Overgear from time to time.<br/>Self-hosted product analytics data, including data processed through self-hosted PostHog, is processed on infrastructure controlled by Overgear or its authorised hosting providers.<br/>Some service providers may process Personal Data in jurisdictions outside the EEA where necessary for the purposes described in this Cookie Policy and the Privacy Policy. Where Personal Data is transferred outside the EEA, Overgear relies on appropriate safeguards required by applicable data protection laws, including adequacy decisions, Standard Contractual Clauses, transfer impact assessments, supplementary safeguards, or other lawful transfer mechanisms where applicable.<br/><br/><strong>Cookies Retention</strong><br/>Cookie lifetimes vary depending on their purpose. Session Cookies are deleted when you close your browser. Persistent Cookies may remain on your device for a defined period or until you delete them.<br/>Unless a shorter or longer period is required for a specific purpose, legal obligation, security reason, fraud prevention, consent management or technical necessity, non-essential Cookies are generally retained for up to 24 (twenty-four) months.<br/>Analytics and product analytics identifiers, including those used by self-hosted PostHog where applicable, are retained only for as long as necessary for analytics, diagnostics, error tracking, feature usage analysis, Platform improvement, security, fraud or abuse detection, or other purposes described in this Cookie Policy and the Privacy Policy.<br/>Where technically feasible, Overgear configures analytics tools to minimise the collection and storage of full IP addresses, including by disabling IP storage, truncating, anonymising, discarding or aggregating IP-related data.<br/>Specific retention periods may vary depending on the cookie provider, cookie category, User settings, browser settings, consent choices, technical configuration, and updates to the Website, Platform or third-party tools.<br/><br/><strong>Opt-out Information</strong><br/>You can refuse, withdraw or change your consent to non-essential Cookies at any time through the cookie banner, cookie preference center, browser settings, device settings, or opt-out mechanisms offered by third-party providers.<br/>If you opt out of analytics, product analytics, marketing or advertising Cookies, we will take reasonable steps to respect your choice for the relevant browser and device. Please note that you may need to repeat your choices if you use a different browser, device, clear cookies, or access the Website in a different way.<br/>Opting out of non-essential Cookies may restrict certain personalization, analytics, product analytics, advertising or convenience features of the Website, but it will not prevent you from using core Platform functionality.<br/><br/><strong>Updates to this Cookie Policy</strong><br/>Overgear reserves the right to update this Cookie Policy. Material changes will be communicated via email, Website notices, or through our Online Chat, becoming effective 30 (thirty) days after posting unless otherwise indicated.<br/><br/><strong>Contact Information</strong><br/>If you have questions or concerns about this Cookie Policy, please contact Overgear Customer Support:<br/><ul><li data-list="bullet"><strong>Email:</strong> support@overgear.com</li><li data-list="bullet"><strong>Address:</strong> Diagorou 4, Kermia Building, 3rd floor, office 304, 1097, Nicosia, Cyprus</li></ul><em>By continuing to use Overgear’s Website and Services, you acknowledge that you have read, understood, and consent to our use of cookies as described in this Cookie Policy.</em></div> </div> </div> </div> <style> #rec414189890 .t-text{font-size:14px;color:#b3b6f5;font-family:'Montserrat';font-weight:400;}</style> </div> </div> <!--/allrecords--> <!-- Stat -->  
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body> </html>

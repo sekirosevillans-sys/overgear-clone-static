@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+ <html> <head> <meta charset="utf-8"/> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta content="width=device-width, initial-scale=1.0" name="viewport"/> <meta content="yd1Py5aT0MK74zLcNnrKq0ffo12-yfnZfYWPAs96NAI" name="google-site-verification"/> <!--metatextblock--> <title>Agreement on the Storage</title> <meta content="https://info.overgear.com/legal/credential-on-file" property="og:url"/> <meta content="Agreement on the Storage" property="og:title"/> <meta content="" property="og:description"/> <meta content="website" property="og:type"/> <link href="/legal/privacy-policy" rel="canonical"/> <!--/metatextblock--> <meta content="telephone=no" name="format-detection"/> <meta content="on" http-equiv="x-dns-prefetch-control"/> <link href="https://ws.tildacdn.com" rel="dns-prefetch"/> <link href="https://static.tildacdn.one" rel="dns-prefetch"/> <!--favicons--> <link href="https://static.tildacdn.one/tild3864-3961-4138-b438-366565313834/favicon.ico" rel="shortcut icon" type="image/x-icon"> <!--/favicons--> <!-- Assets -->  <link href="https://static.tildacdn.one/css/tilda-grid-3.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/ws/project5218026/tilda-blocks-page25659654.min.css?t=1779463671" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,700|Oswald:700&amp;subset=cyrillic,cyrillic-ext" rel="stylesheet" type="text/css"/>           <!-- Global Site Tag (gtag.js) - Google Analytics -->  </link></link></link>
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-alias="legal/credential-on-file" data-tilda-page-id="25659654" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="allrecords"> <!--header--> <header class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-id="25659862" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="t-header"> <div class="r t-rec t-rec_pt_0" data-animationappear="off" data-record-type="830" id="rec414193018" style="padding-top:0px; "> <!-- t830 --> <!-- @classes t-name t-name_xs t-descr t-descr_xs t-title t-text --> <div id="nav414193018marker"></div> <div class="t830" data-menu="yes" id="nav414193018"> <div class="t830__panel t830__panel_bg t830__panel_click t830__panel_close" style=""> <div class="t830__menu__content"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger t830__burger_mobile" type="button"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </button> <div class="t830__side"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger" style="" type="button"> <span style=""></span> <span style=""></span> <span style=""></span> <span style=""></span> </button> </div> </div> <div class="t830__panel-text t-descr t-descr_sm" style="">Help Center</div> </div> <div class="t830m__overlay"> <div class="t830m__overlay_bg" style=" "></div> </div> <div class="t830m t830m_bg t830m_close"> <div class="t830m__container"> <button aria-label="Закрыть меню" class="t830m__close-button t830m__close t830m__close_bg t830m_opened" type="button"> <div class="t830m__close_icon t830m__close_icon_none"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </div> </button> <div class="t830m__top t830m__top_addwrap"> <div class="t830m__wrap"> <div class="t830__logo__container"> <div class="t830__logo__content"> <a class="t830__logo" href=""> <img alt="Company" class="t830__logo__img" imgfield="img" src="https://static.tildacdn.one/tild6564-3164-4265-b337-346531653438/og-logo.png" style="max-width: 200px;"/> </a> </div> </div> <div class="t830m__menu"> <div class="t830m__list"> <div class="t830m__list-item"> <div class="t830m__list-title t830m__menu-item"> <a class="t830m__list-title-link t-menu__link-item t-descr" data-menu-item-number="1" href="">
+BACK TO OVERGEAR
+</a> </div> </div> <div class="t830m__list-item"> <div class="t830m__list-title t830m__list-title_toggle"> <div class="t830m__list-title-text t-descr t830m__list-title-text_color">
+Legal Information
+</div> </div> <div class="t830m__submenu"> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="1" href="https://info.overgear.com/legal/user-agreement">
+Terms and Conditions
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="2" href="https://info.overgear.com/legal/privacy-policy">
+Privacy Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="3" href="https://info.overgear.com/legal/contacts">
+Contact Us
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="4" href="https://info.overgear.com/legal/cookie-policy">
+Cookie Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="5" href="https://info.overgear.com/legal/refund-policy">
+Refund Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="6" href="https://info.overgear.com/legal/credential-on-file">
+Credential on File
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="7" href="https://info.overgear.com/bonus-policy">
+Bonus Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="8" href="https://info.overgear.com/dmca">
+DMCA
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="9" href="https://info.overgear.com/legal/content-moderation-policy">
+Content Moderation Policy
+</a> </div> </div> </div> </div> </div> </div> <div class="t830m__textwrapper"> <div class="t830m__text t-descr" field="text">Privacy</div> </div> </div> </div> </div> </div> <style>#rec414193018 .t830m{background-color:#1a1c3e;}#rec414193018 .t830m__close{background-color:#1a1c3e;}#rec414193018 .t830__panel{background-color:#1a1c3e;}@media screen and (max-width:1200px){#rec414193018 .t830m.t830m_bg{background-color:#1a1c3e;}#rec414193018 .t830m__close.t830m__close_bg{background-color:#1a1c3e;}#rec414193018 .t830__panel.t830__panel_bg{background-color:#1a1c3e;}}</style>   <style>#rec414193018 .t-menu__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;position:relative;}#rec414193018 .t-menu__link-item.t-active::after{content:'';position:absolute;left:0;-webkit-transition:all 0.3s ease;transition:all 0.3s ease;opacity:1;width:100%;height:100%;bottom:-0px;border-bottom:0px solid #0000FF;-webkit-box-shadow:inset 0px -1px 0px 0px #0000FF;-moz-box-shadow:inset 0px -1px 0px 0px #0000FF;box-shadow:inset 0px -1px 0px 0px #0000FF;}@media (hover:hover){#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:0.6 !important;}}#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):focus-visible{color:#ffffff !important;opacity:0.6 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menu__link-item,#rec414193018 .t-menu__link-item.t-active{opacity:1 !important;}}</style> <style>#rec414193018 .t-menusub__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;}#rec414193018 .t-menusub__link-item.t-active{color:#ffffff !important;}#rec414193018 .t-menusub__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:1 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menusub__link-item,#rec414193018 .t-menusub__link-item.t-active{opacity:1 !important;}}</style> <style> #rec414193018 .t830__panel-text{color:#9195d6;font-family:'Montserrat';font-weight:400;}#rec414193018 .t830__logo__text{color:#ffffff;font-weight:400;}@media screen and (min-width:480px){#rec414193018 .t830__logo__text{font-size:28px;}}#rec414193018 .t830m__list-title-text{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t830m__list-title-link{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t-menusub__link-item{font-size:14px;color:#9195d6;font-weight:500;}#rec414193018 .t830m__text{color:#9195d6;font-family:'Montserrat';}</style> <style> #rec414193018 .t830__logo{font-size:28px;color:#ffffff;font-weight:400;}</style> <style>#rec414193018 .t830m {box-shadow:0px 1px 3px rgba(0,0,0,0);}</style> </div> </header> <!--/header--> <div class="r t-rec t-rec_pt_90 t-rec_pb_15" data-record-type="60" id="rec414190014" style="padding-top:90px;padding-bottom:15px; "> <!-- T050 --> <div class="t050"> <div class="t-container t-align_left"> <div class="t-col t-col_12"> <div class="t050__title t-title t-title_xxl" field="title"><strong>PUBLIC OFFER ON THE STORAGE AND THE USAGE OF THE CARDHOLDER'S CREDENTIALS</strong></div> </div> </div> </div> <style> #rec414190014 .t050__uptitle{text-transform:uppercase;}#rec414190014 .t050__title{color:#ffffff;text-transform:uppercase;}@media screen and (min-width:900px){#rec414190014 .t050__title{font-size:44px;}}</style> </div> <div class="r t-rec t-rec_pt_0 t-rec_pb_60" data-record-type="106" id="rec414190015" style="padding-top:0px;padding-bottom:60px; "> <!-- T004 --> <div class="t004"> <div class="t-container"> <div class="t-col t-col_12"> <div class="t-text t-text_md" field="text">Last Updated: May 22, 2026<br/><br/><strong>OVERGEAR LIMITED,</strong> the Company registered in accordance with the laws of the Republic of Cyprus at the address Diagorou 4, Kermia Building, 3rd floor, office 304, 1097, Nicosia, Cyprus under the registration number HE395043 (hereinafter referred to as the <strong>"Merchant"</strong>) hereby expresses its intention to enter into the Agreement on the Storage and the Usage of the Cardholder’s Credentials (the <strong>"Agreement"</strong>) with persons using the Services provided via the Overgear Platform at Overgear.com (the <strong>"Website"</strong>), following successful registration (hereinafter <strong>"Users"</strong> or <strong>"Cardholders"</strong>).<br/>The Cardholder and the Merchant are jointly referred to as the <strong>“Parties”</strong> and individually as a <strong>“Party”.</strong><br/><br/><strong>1. Definitions</strong><br/>For the purposes of this Agreement, the following definitions apply:<br/><ul><li data-list="bullet"><strong>Goods</strong> – Goods are valuable virtual components of a game that a Buyer can purchase on the Platform.</li><li data-list="bullet"><strong>Seller Services</strong> – Any act, performance, assistance, digital service or other service offered by a Seller to a Buyer through the Platform in the gaming sphere, including services aimed at improving, developing, supporting, or otherwise enhancing the Buyer’s Gaming Account, in-game progress, experience, skills, achievements, or access to in-game content. Seller Services may be result-based, progress-based, time-based, availability-based, or otherwise structured in accordance with the applicable Offer.</li><li data-list="bullet"><strong>Overgear Services</strong> (also referred to as <strong>“Services”</strong>) – Services provided by Overgear as an intermediary and technology platform, including hosting and maintaining the Platform, providing technical interface, order administration, customer support, internal transaction accounting functionality, internal settlement administration, and dispute-resolution assistance.</li><li data-list="bullet"><strong>Subscription</strong> – A recurring, fee-based service granting Users specific privileges or enhanced Platform functionalities.</li></ul>More detailed definitions can be found in the OVERGEAR Terms and Conditions (hereinafter referred to as the “T&amp;C”) of the Overgear Platform available at the link at <a href="https://info.overgear.com/legal/user-agreement">https://info.overgear.com/legal/user-agreement.</a><br/><br/><strong>2. Purpose of this Agreement</strong><br/>A. The Parties already have legal relations on the basis of the T&amp;C.<br/>B. The Cardholder is also a User of the Overgear Platform.<br/>C. In the course of such legal relations mentioned above, the Cardholder purchases Goods, Seller Services, access to Services,Subscriptions or Platform-related products or services. All capitalized terms are used as defined in the T&amp;C unless otherwise defined herein..<br/>D. In order to make purchases on the Overgear Platform, the Cardholder provides his personal payment information.<br/>E. This Agreement sets out the conditions under which the Cardholder authorizes the secure storage and use of saved payment credentials, payment tokens, or other payment references for future purchases, recurring payments, scheduled payments, or other authorized transactions on the Overgear Platform.<br/><br/><strong>3. Consent and Authorization to Store and Use Credentials on File</strong><br/>By ticking the relevant tick-box, the Cardholder explicitly consents with this Agreement and authorizes the Merchant and/or its certified payment processing providers to securely store and use saved payment credentials, payment tokens, or other payment references for future transactions on the Overgear Platform (hereinafter referred to as the <strong>“the Credentials on File”</strong> or the <strong>“COF”</strong>).<br/>For this purpose, Overgear may receive and securely store limited payment-related data necessary to administer the COF and future transactions, including:<br/><ul><li data-list="bullet">Name and surname;</li><li data-list="bullet">Masked card details;</li><li data-list="bullet">Card expiry date;</li><li data-list="bullet">Card type;</li><li data-list="bullet">Last four digits of the card;</li><li data-list="bullet">Payment token;</li><li data-list="bullet">Payment identifier;</li><li data-list="bullet">Payment method;</li><li data-list="bullet">Transaction references;</li><li data-list="bullet">Payment status;</li><li data-list="bullet">Refund records;</li><li data-list="bullet">Chargeback records.</li></ul>Full card numbers, Primary Account Numbers (PAN), CVV/CVC codes and other sensitive payment authentication data are processed by certified third-party payment service providers, acquiring banks, payment processors, card schemes, or other payment partners and are not intentionally stored by Overgear.<br/>The Merchant authorized to further transfer the COF to <strong>ECOMMPAY LIMITED</strong> - the Merchant’s certified payment processing provider(5th Floor, Churchill House, 142-146 Old Street, London, EC1V 9BW, United Kingdom. Registered number 08580802) or to another certified payment service provider, acquiring bank, payment processor, card scheme, or payment partner used by Overgear from time to time, for the purposes described in this Agreement.<br/>The Cardholder further explicitly authorizes:<br/><ul><li data-list="bullet"><strong>Cardholder-Initiated Transactions:</strong> Transactions initiated directly by the Cardholder to pay for Goods, Seller Services, Subscriptions, or related Platform activities.</li><li data-list="bullet"><strong>Merchant-Initiated Transactions:</strong> Transactions initiated by the Merchant on a recurring or scheduled basis, strictly for ongoing Services, active Subscriptions, or previously agreed periodic payments explicitly authorized by the Cardholder.</li></ul>The Cardholder authorizes Overgear and its payment partners to submit, initiate, and process authorized transactions using the COF in accordance with this Agreement, the T&amp;C, applicable payment provider rules, card scheme rules, and applicable law.<br/><br/><strong>4. Data Processing for Transactions</strong><br/>For each Cardholder-Initiated or Merchant-Initiated Transaction, the Merchant and/or its payment partners may process and transmit payment-related data necessary to authorize, submit, process, settle, reconcile, refund, dispute, or otherwise administer the relevant transaction.:<br/>Such data may include:<br/><ul><li data-list="bullet">Transaction amount;</li><li data-list="bullet">Applicable surcharges (if any);</li><li data-list="bullet">Transaction currency;</li><li data-list="bullet">Transaction date;</li><li data-list="bullet">Authorization code;</li><li data-list="bullet">Payment identifier;</li><li data-list="bullet">Payment token or saved payment reference;</li><li data-list="bullet">Payment method;</li><li data-list="bullet">Payment status;</li><li data-list="bullet">Refund records;</li><li data-list="bullet">Chargeback or dispute records;</li><li data-list="bullet">Other payment-related information required by the relevant payment provider, acquiring bank, payment processor, card scheme, applicable law, or Platform rules.</li></ul><strong>5. Compliance with GDPR and Personal Data Rights</strong><br/>Overgear processes Personal Data related to saved payment credentials and transactions in accordance with the Overgear Privacy Policy and applicable data protection laws, including the General Data Protection Regulation (GDPR).<br/>For details on categories of Personal Data, purposes of processing, lawful bases, recipients, international transfers, retention periods and data subject rights, please refer to the Overgear Privacy Policy.<br/>The Cardholder may exercise applicable data protection rights, including rights of access, rectification, erasure, restriction, objection and data portability, subject to the conditions and limitations provided by applicable law.<br/><br/><strong>6. Compliance with PCI DSS and Security Considerations</strong><br/>Payment card data and saved payment credentials are processed in accordance with applicable PCI DSS requirements, payment provider rules, card scheme rules and applicable law.<br/>Full card numbers, CVV/CVC codes and sensitive payment authentication data are processed by certified third-party payment service providers, acquiring banks, payment processors, card schemes or other payment partners and are not intentionally stored by Overgear.<br/>Overgear applies appropriate technical and organisational measures to protect limited payment-related data that it receives or stores, including access controls, role-based permissions, encryption or tokenization where applicable, logging, monitoring, vendor due diligence and incident response procedures.<br/><br/><strong>7. Withdrawal of Authorization</strong><br/>The Cardholder may withdraw authorization for the future use of saved payment credentials at any time by removing the saved payment method in the Platform interface, where available, or by submitting a request to Customer Support at support@overgear.com.<br/>Upon such request, Overgear will take reasonable steps to disable further use of the relevant saved payment credentials and, where applicable, request the relevant payment provider to delete or deactivate the corresponding payment token or saved payment reference.<br/>Withdrawal does not affect transactions already initiated, amounts already due, refunds, chargebacks, reconciliation, fraud prevention, compliance, accounting, legal claims, or data that must be retained under applicable law, payment provider rules or card scheme rules.<br/><br/><strong>8. Amendments</strong><br/>The Merchant reserves the right to unilaterally make changes to this Agreement with their mandatory publication on the Website. The Cardholder agrees to independently monitor all respectful amendments. Continued use of the Platform following the notice period will constitute acceptance of the amended terms.<br/><br/><strong>9. Liability and Limitation of Liability</strong><br/>The Merchant shall be liable for any unauthorized access, disclosure, or alteration of limited payment-related data or saved payment references processed by the Merchant where such unauthorized access, disclosure, or alteration is caused by its negligence or breach of security obligations. Liability is limited to direct losses only. Under no circumstances shall the Merchant be liable for indirect, incidental, consequential, punitive damages, or any losses beyond direct damages arising from data breaches, unauthorized access, or security incidents—except in cases of gross negligence or intentional misconduct.<br/><br/><strong>10. Term and Termination</strong><br/>The Agreement shall enter into force after successful authorization (or Account verification) by the Cardholder’s card issuer and receipt of the Cardholder’s acceptance of this Agreement by the Merchant and shall be valid until terminated by the Merchant unilaterally or on the basis of the written application of the Cardholder. Either Party may terminate this Agreement by providing written notice. Upon termination, COF will be securely deleted within 30 (thirty) days, except for data retained due to legal obligations. All transactions initiated prior to termination remain subject to this Agreement.<br/><br/><strong>11. Governing Law and Dispute Resolution</strong><br/>This Agreement is governed by the laws of the Republic of Cyprus. All disputes or claims arising from or in connection with this Agreement shall be exclusively resolved by the competent courts of the Republic of Cyprus.<br/><br/><strong>12. Miscellaneous</strong><br/>This Agreement represents the entire understanding between the Parties regarding the storage and use of the Credentials and supersedes any prior agreements or communications, whether verbal or written. This Agreement shall be interpreted in conjunction with the T&amp;C and the Privacy Policy.<br/>This Agreement is drafted in the English language, which shall govern its interpretation and execution. Any translations provided are solely for convenience; in the event of any discrepancy, the English version shall prevail.<br/><br/><strong>13. Contact Information</strong><br/>For any inquiries regarding this Agreement, contact the Merchant’s Customer Support team at <strong>support@overgear.com. </strong><br/><br/><em>By storing your payment credentials on file, you acknowledge that you have read, understood, and agree to this Public Offer on the Storage and Use of Cardholder’s Credentials, the Overgear Terms and Conditions, and the Overgear Privacy Policy.</em></div> </div> </div> </div> <style> #rec414190015 .t-text{font-size:14px;color:#b3b6f5;font-family:'Montserrat';font-weight:400;}</style> </div> </div> <!--/allrecords--> <!-- Stat -->  
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body> </html>

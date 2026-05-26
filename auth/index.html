@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="javascript__disabled bg-neutral-color2" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" id="style-mark" name="viewport"/><meta content="#53528b" name="theme-color"/><link crossorigin="use-credentials" href="https://overgear.com/manifest.json" rel="manifest"/><link href="https://overgear.com/favicon.ico" rel="icon" sizes="48x48" type="image/x-icon"/><link href="https://overgear.com/favicon.svg" rel="icon" type="image/svg+xml"/><link href="https://overgear.com/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="!" name="fragment"/><title data-rh="true"></title><link as="style" href="https://overgear.com/assets-css/app.e0171aab6eb1bc190190.css" rel="preload"/><link as="font" crossorigin="anonymous" href="https://overgear.com/assets-font/Montserrat-Variable-Latin.woff2" rel="preload" type="font/woff2"/><link href="https://overgear.com/assets-css/app.e0171aab6eb1bc190190.css" rel="stylesheet"/><style data-styled="" data-styled-version="6.1.1">.iPDLce{position:absolute;top:0;width:100%;height:0;z-index:4;}/*!sc*/
+data-styled.g30[id="tooltip-provider__TooltipHostingContainer-sc-1o266jj-0"]{content:"iPDLce,"}/*!sc*/
+.eWGxhe{position:fixed;bottom:24px;left:20px;right:90px;z-index:4;}/*!sc*/
+data-styled.g32[id="snackbar-provider__SnackbarHostingContainer-sc-iukaw1-0"]{content:"eWGxhe,"}/*!sc*/
+*{box-sizing:border-box;}/*!sc*/
+*::before,*::after{box-sizing:border-box;}/*!sc*/
+body{min-width:320px;margin:0;line-height:1.2;font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeSpeed;}/*!sc*/
+img{max-width:100%;display:block;}/*!sc*/
+input,button,textarea,select{font:inherit;}/*!sc*/
+*:focus{outline:none;}/*!sc*/
+a{text-decoration:none;}/*!sc*/
+ul{padding-left:0;}/*!sc*/
+pre{margin:0;}/*!sc*/
+data-styled.g33[id="sc-global-hOCBFB1"]{content:"sc-global-hOCBFB1,"}/*!sc*/
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head><body><noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-TBLKVJ9" style="display:none;visibility:hidden" title="gtm" width="0"></iframe></noscript><div id="app"><link as="image" href="https://overgear.com/assets-image/09c7292692bfe122f26e39624650ae22-logo.svg" rel="preload"/><div class="h-screen bg-neutral-color2 h-auto min-h-screen pt-xx3l ux-layout ux-l_jc_center ux-layout_column"><div class="auth-form__logo ux-layout ux-l_jc_center ux-l_ai_center ux-layout_column"><img alt="logo" src="https://overgear.com/assets-image/09c7292692bfe122f26e39624650ae22-logo.svg"/></div><div class="auth-form ux-layout ux-l_ai_center ux-layout_column"><div class="flex flex-col w-[calc(100vw-32px)] mx-s min-w-[300px] tablet:w-[480px] min-h-[434px] rounded-[8px] self-center bg-neutral-color3 px-ml py-m"><div class="flex"><div class="flex p-s ml-auto -my-s -mr-s cursor-pointer"><svg class="fill-neutral-color6" height="22" viewbox="0 0 20.5 20.5" width="22" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M6.148 4.852a.917.917 0 1 0-1.296 1.296L9.704 11l-4.852 4.852a.917.917 0 1 0 1.296 1.296L11 12.296l4.852 4.852a.917.917 0 0 0 1.296-1.296L12.296 11l4.852-4.852a.917.917 0 1 0-1.296-1.296L11 9.704z" fill-rule="evenodd"></path></svg></div></div><form action="#" class="flex flex-col items-center"><div class="flex justify-center mt-m tablet:mt-xs"><h3 class="heading-base font-main text-heading-size-3-mobile tablet:text-heading-size-3 font-bold text-neutral-color10 text-center max-w-[150px] tablet:max-w-[210px]">Enter your email to get started</h3></div><div class="relative w-full mt-m"><div class=""><label><span class="flex items-stretch h-full"><span class="flex rounded-[4px] font-medium w-full box-border border-0 border-transparent items-center font-main focus-within:shadow-brand-primary/60 focus-within:shadow-[inset_0_0_0_2px] bg-palette-color2-dark text-palette-color8-dark hover:bg-palette-color1-dark hover:text-palette-color10-dark focus-within:bg-palette-color2-dark disabled:bg-palette-color4-dark disabled:text-palette-color5-dark pl-s pr-s h-[44px] text-body-s pt-[11px] pb-[11px]"><span class="flex items-center h-full mr-x2s"><span class="input-icon-wrapper flex justify-center items-center cursor-pointer h-[var(--icon-small-size)] w-[var(--icon-small-size)] fill-neutral-color5 hover:fill-neutral-color6"><svg class="[&amp;_path]:fill-neutral-color5" fill="none" height="16" viewbox="0 0 20 16" width="20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M2 0h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m.5 2a.5.5 0 0 0-.5.5v1.914l7.756 4.332a.5.5 0 0 0 .488 0L18 4.415V2.5a.5.5 0 0 0-.5-.5zM18 6.695l-7.516 4.156a1 1 0 0 1-.968 0L2 6.695V13.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5z"></path></svg></span></span><span class="flex-1 flex h-full w-full rounded-r-[4px] justify-center items-center"><input class="border-none bg-transparent disabled:bg-transparent w-full text-inherit placeholder:text-palette-color5-dark disabled:placeholder:text-palette-color6-dark disabled:text-neutral-color6 pt-[11px] pb-[11px]" id="email" name="email" placeholder="Email" tabindex="0" type="email" value=""/></span><span class="flex fill-inherit items-center h-full gap-xs ml-x2s"></span></span></span></label></div></div><button class="whitespace-nowrap box-border text-center border border-solid disabled:cursor-not-allowed rounded-[4px] min-h-[44px] py-[10px] px-sm text-neutral-color10 bg-brand-primary border-brand-primary hover:bg-brand-primary1 hover:border-brand-primary1 custom-ring-inset focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-neutral-color10/20 focus-visible:bg-brand-primary active:bg-brand-primary2 active:border-brand-primary2 disabled:bg-button-disabled-bg-dark disabled:border-button-disabled-bg-dark disabled:text-button-disabled-color-dark mt-m w-full" disabled="" type="submit"><span class="flex items-center justify-center"><span class="font-main text-body-s font-semibold leading-[20px] inline-flex items-center">Continue</span></span></button><div class="mt-m w-full"><div class="flex items-center justify-between w-full"><div class="h-[1px] w-full bg-neutral-color4"></div><span class="font-main text-body-s font-medium text-neutral-color6 mx-sm whitespace-nowrap">Or</span><div class="h-[1px] w-full bg-neutral-color4"></div></div></div><div class="mt-m w-full"><div class="flex items-center justify-between gap-s"><button class="whitespace-nowrap box-border text-center border border-solid disabled:cursor-not-allowed rounded-[4px] min-h-[44px] py-[10px] px-s text-palette-color7-dark bg-palette-color4-dark border-palette-color4-dark hover:text-palette-color10-dark hover:bg-palette-color4-dark/95 hover:border-palette-color4-dark/95 focus-visible:bg-palette-color4-dark custom-ring-inset focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-brand-primary/60 focus-visible:text-palette-color10-dark active:bg-palette-color4-dark/95 active:border-brand-primary/60 active:text-palette-color10-dark disabled:text-button-disabled-color-dark disabled:bg-button-disabled-bg-dark disabled:border-button-disabled-bg-dark w-full inline-flex justify-center" type="button"><svg fill="none" height="20" viewbox="0 0 21 20" width="21" xmlns="http://www.w3.org/2000/svg"><path d="M18.646 10.19c0-.544-.052-1.072-.132-1.58h-7.847v3.133h4.493a3.87 3.87 0 0 1-1.66 2.493l2.684 2.083c1.566-1.451 2.462-3.597 2.462-6.128" fill="#4285F4"></path><path d="M10.667 4.965c1.229 0 2.33.424 3.198 1.25l2.378-2.378c-1.444-1.344-3.33-2.17-5.576-2.17a8.33 8.33 0 0 0-7.445 4.59l2.771 2.15c.656-1.977 2.5-3.442 4.674-3.442" fill="#EA4335"></path><path d="M5.99 11.594A5 5 0 0 1 5.726 10c0-.556.094-1.09.264-1.594l-2.771-2.15A8.3 8.3 0 0 0 2.334 10c0 1.347.319 2.618.888 3.743z" fill="#FBBC05"></path><path d="M10.667 18.333c2.25 0 4.142-.74 5.517-2.017L13.5 14.233c-.746.503-1.708.798-2.833.798-2.174 0-4.017-1.465-4.677-3.44L3.219 13.74a8.34 8.34 0 0 0 7.448 4.593" fill="#34A853"></path></svg></button><button class="whitespace-nowrap box-border text-center border border-solid disabled:cursor-not-allowed rounded-[4px] min-h-[44px] py-[10px] px-s text-palette-color7-dark bg-palette-color4-dark border-palette-color4-dark hover:text-palette-color10-dark hover:bg-palette-color4-dark/95 hover:border-palette-color4-dark/95 focus-visible:bg-palette-color4-dark custom-ring-inset focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-brand-primary/60 focus-visible:text-palette-color10-dark active:bg-palette-color4-dark/95 active:border-brand-primary/60 active:text-palette-color10-dark disabled:text-button-disabled-color-dark disabled:bg-button-disabled-bg-dark disabled:border-button-disabled-bg-dark w-full inline-flex justify-center" type="button"><svg fill="none" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M15.796 4.8a13.9 13.9 0 0 0-3.444-1.05c-.152.258-.32.608-.438.883a13.3 13.3 0 0 0-3.817 0 11 11 0 0 0-.438-.883c-1.212.2-2.366.558-3.445 1.05-2.182 3.183-2.771 6.292-2.477 9.358a14.1 14.1 0 0 0 4.221 2.092q.507-.677.901-1.442a9 9 0 0 1-1.423-.675c.118-.083.236-.175.345-.266 2.746 1.241 5.72 1.241 8.432 0 .118.091.227.183.345.266a9 9 0 0 1-1.423.675c.261.509.564.992.901 1.442a14 14 0 0 0 4.22-2.092c.363-3.55-.573-6.633-2.46-9.358m-8.558 7.467c-.825 0-1.499-.742-1.499-1.65 0-.909.657-1.65 1.5-1.65.833 0 1.515.741 1.498 1.65 0 .908-.665 1.65-1.499 1.65m5.535 0c-.826 0-1.5-.742-1.5-1.65 0-.909.658-1.65 1.5-1.65.834 0 1.516.741 1.499 1.65 0 .908-.657 1.65-1.5 1.65" fill="#7A77FF"></path></svg></button><button class="whitespace-nowrap box-border text-center border border-solid disabled:cursor-not-allowed rounded-[4px] min-h-[44px] py-[10px] px-s text-palette-color7-dark bg-palette-color4-dark border-palette-color4-dark hover:text-palette-color10-dark hover:bg-palette-color4-dark/95 hover:border-palette-color4-dark/95 focus-visible:bg-palette-color4-dark custom-ring-inset focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-brand-primary/60 focus-visible:text-palette-color10-dark active:bg-palette-color4-dark/95 active:border-brand-primary/60 active:text-palette-color10-dark disabled:text-button-disabled-color-dark disabled:bg-button-disabled-bg-dark disabled:border-button-disabled-bg-dark w-full inline-flex justify-center" type="button"><svg fill="none" height="20" viewbox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M10.001 1.668a8.333 8.333 0 0 0-1.302 16.565V12.41H6.583V10h2.116V8.166c0-2.09 1.244-3.243 3.147-3.243.912 0 1.867.163 1.867.163v2.049h-1.054c-1.033 0-1.356.643-1.356 1.302V10h2.309l-.37 2.409h-1.94v5.823a8.333 8.333 0 0 0-1.301-16.563" fill="#1877F2"></path></svg></button></div></div><div class="mt-m flex justify-center"><p class="font-main text-body-s font-medium text-neutral-color6 text-center">By signing up, you accept <a class="group/link inline-flex items-center" href="/legal/user-agreement" target="_blank"><span class="font-main text-body-s font-medium text-brand-primary3">Terms and conditions</span></a> &amp; <a class="group/link inline-flex items-center" href="/legal/privacy-policy" target="_blank"><span class="font-main text-body-s font-medium text-brand-primary3">Privacy policy</span></a></p></div></form></div></div></div><div></div><div class="snackbar-provider__SnackbarHostingContainer-sc-iukaw1-0 eWGxhe"></div><div></div><div class="tooltip-provider__TooltipHostingContainer-sc-1o266jj-0 iPDLce"></div></div><div id="assets"></div><div id="portal-container"></div>
+
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body></html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+ <html> <head> <meta charset="utf-8"/> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta content="width=device-width, initial-scale=1.0" name="viewport"/> <meta content="yd1Py5aT0MK74zLcNnrKq0ffo12-yfnZfYWPAs96NAI" name="google-site-verification"/> <!--metatextblock--> <title>DMCA Policy</title> <meta content="https://info.overgear.com/dmca" property="og:url"/> <meta content="DMCA Policy" property="og:title"/> <meta content="" property="og:description"/> <meta content="website" property="og:type"/> <link href="https://info.overgear.com/dmca" rel="canonical"/> <!--/metatextblock--> <meta content="telephone=no" name="format-detection"/> <meta content="on" http-equiv="x-dns-prefetch-control"/> <link href="https://ws.tildacdn.com" rel="dns-prefetch"/> <link href="https://static.tildacdn.one" rel="dns-prefetch"/> <!--favicons--> <link href="https://static.tildacdn.one/tild3864-3961-4138-b438-366565313834/favicon.ico" rel="shortcut icon" type="image/x-icon"> <!--/favicons--> <!-- Assets -->  <link href="https://static.tildacdn.one/css/tilda-grid-3.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/ws/project5218026/tilda-blocks-page68991733.min.css?t=1779464068" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,700|Oswald:700&amp;subset=cyrillic,cyrillic-ext" rel="stylesheet" type="text/css"/>           <!-- Global Site Tag (gtag.js) - Google Analytics -->  </link></link></link>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-alias="dmca" data-tilda-page-id="68991733" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="allrecords"> <!--header--> <header class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-id="25659862" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="t-header"> <div class="r t-rec t-rec_pt_0" data-animationappear="off" data-record-type="830" id="rec414193018" style="padding-top:0px; "> <!-- t830 --> <!-- @classes t-name t-name_xs t-descr t-descr_xs t-title t-text --> <div id="nav414193018marker"></div> <div class="t830" data-menu="yes" id="nav414193018"> <div class="t830__panel t830__panel_bg t830__panel_click t830__panel_close" style=""> <div class="t830__menu__content"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger t830__burger_mobile" type="button"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </button> <div class="t830__side"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger" style="" type="button"> <span style=""></span> <span style=""></span> <span style=""></span> <span style=""></span> </button> </div> </div> <div class="t830__panel-text t-descr t-descr_sm" style="">Help Center</div> </div> <div class="t830m__overlay"> <div class="t830m__overlay_bg" style=" "></div> </div> <div class="t830m t830m_bg t830m_close"> <div class="t830m__container"> <button aria-label="Закрыть меню" class="t830m__close-button t830m__close t830m__close_bg t830m_opened" type="button"> <div class="t830m__close_icon t830m__close_icon_none"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </div> </button> <div class="t830m__top t830m__top_addwrap"> <div class="t830m__wrap"> <div class="t830__logo__container"> <div class="t830__logo__content"> <a class="t830__logo" href=""> <img alt="Company" class="t830__logo__img" imgfield="img" src="https://static.tildacdn.one/tild6564-3164-4265-b337-346531653438/og-logo.png" style="max-width: 200px;"/> </a> </div> </div> <div class="t830m__menu"> <div class="t830m__list"> <div class="t830m__list-item"> <div class="t830m__list-title t830m__menu-item"> <a class="t830m__list-title-link t-menu__link-item t-descr" data-menu-item-number="1" href="">
+BACK TO OVERGEAR
+</a> </div> </div> <div class="t830m__list-item"> <div class="t830m__list-title t830m__list-title_toggle"> <div class="t830m__list-title-text t-descr t830m__list-title-text_color">
+Legal Information
+</div> </div> <div class="t830m__submenu"> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="1" href="https://info.overgear.com/legal/user-agreement">
+Terms and Conditions
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="2" href="https://info.overgear.com/legal/privacy-policy">
+Privacy Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="3" href="https://info.overgear.com/legal/contacts">
+Contact Us
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="4" href="https://info.overgear.com/legal/cookie-policy">
+Cookie Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="5" href="https://info.overgear.com/legal/refund-policy">
+Refund Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="6" href="https://info.overgear.com/legal/credential-on-file">
+Credential on File
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="7" href="https://info.overgear.com/bonus-policy">
+Bonus Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="8" href="https://info.overgear.com/dmca">
+DMCA
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="9" href="https://info.overgear.com/legal/content-moderation-policy">
+Content Moderation Policy
+</a> </div> </div> </div> </div> </div> </div> <div class="t830m__textwrapper"> <div class="t830m__text t-descr" field="text">Privacy</div> </div> </div> </div> </div> </div> <style>#rec414193018 .t830m{background-color:#1a1c3e;}#rec414193018 .t830m__close{background-color:#1a1c3e;}#rec414193018 .t830__panel{background-color:#1a1c3e;}@media screen and (max-width:1200px){#rec414193018 .t830m.t830m_bg{background-color:#1a1c3e;}#rec414193018 .t830m__close.t830m__close_bg{background-color:#1a1c3e;}#rec414193018 .t830__panel.t830__panel_bg{background-color:#1a1c3e;}}</style>   <style>#rec414193018 .t-menu__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;position:relative;}#rec414193018 .t-menu__link-item.t-active::after{content:'';position:absolute;left:0;-webkit-transition:all 0.3s ease;transition:all 0.3s ease;opacity:1;width:100%;height:100%;bottom:-0px;border-bottom:0px solid #0000FF;-webkit-box-shadow:inset 0px -1px 0px 0px #0000FF;-moz-box-shadow:inset 0px -1px 0px 0px #0000FF;box-shadow:inset 0px -1px 0px 0px #0000FF;}@media (hover:hover){#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:0.6 !important;}}#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):focus-visible{color:#ffffff !important;opacity:0.6 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menu__link-item,#rec414193018 .t-menu__link-item.t-active{opacity:1 !important;}}</style> <style>#rec414193018 .t-menusub__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;}#rec414193018 .t-menusub__link-item.t-active{color:#ffffff !important;}#rec414193018 .t-menusub__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:1 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menusub__link-item,#rec414193018 .t-menusub__link-item.t-active{opacity:1 !important;}}</style> <style> #rec414193018 .t830__panel-text{color:#9195d6;font-family:'Montserrat';font-weight:400;}#rec414193018 .t830__logo__text{color:#ffffff;font-weight:400;}@media screen and (min-width:480px){#rec414193018 .t830__logo__text{font-size:28px;}}#rec414193018 .t830m__list-title-text{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t830m__list-title-link{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t-menusub__link-item{font-size:14px;color:#9195d6;font-weight:500;}#rec414193018 .t830m__text{color:#9195d6;font-family:'Montserrat';}</style> <style> #rec414193018 .t830__logo{font-size:28px;color:#ffffff;font-weight:400;}</style> <style>#rec414193018 .t830m {box-shadow:0px 1px 3px rgba(0,0,0,0);}</style> </div> </header> <!--/header--> <div class="r t-rec t-rec_pt_90 t-rec_pb_15" data-record-type="60" id="rec1031651001" style="padding-top:90px;padding-bottom:15px; "> <!-- T050 --> <div class="t050"> <div class="t-container t-align_left"> <div class="t-col t-col_12"> <div class="t050__title t-title t-title_xxl" field="title"><strong>OVERGEAR Dmca POLICY</strong></div> </div> </div> </div> <style> #rec1031651001 .t050__uptitle{text-transform:uppercase;}#rec1031651001 .t050__title{color:#ffffff;text-transform:uppercase;}@media screen and (min-width:900px){#rec1031651001 .t050__title{font-size:44px;}}</style> </div> <div class="r t-rec t-rec_pt_0 t-rec_pb_45" data-record-type="106" id="rec1031651006" style="padding-top:0px;padding-bottom:45px; "> <!-- T004 --> <div class="t004"> <div class="t-container"> <div class="t-col t-col_12"> <div class="t-text t-text_md" field="text">Effective Date: May 22, 2026<br/><br/><strong>OVERGEAR LIMITED</strong> (“Overgear,” “we,” “us,” or “our”) is committed to protecting intellectual property rights and complies with the requirements of the Digital Millennium Copyright Act (DMCA). This DMCA Policy (hereinafter referred to as the “Policy”) is an integral part of the <a href="https://info.overgear.com/legal/user-agreement">Overgear Terms and Conditions</a> (hereinafter referred to as the “User Agreement”) and is governed by them.<br/><br/><strong>1. Submitting a DMCA Notice</strong><br/><strong>1.1. </strong>To report a copyright infringement, your notice must include:<br/><ul><li data-list="bullet">A detailed description of the copyrighted work in question.</li><li data-list="bullet">Precise URLs and/or a description of the locations where the disputed content is posted.</li><li data-list="bullet">Your full contact details (mailing address, telephone number, email).</li><li data-list="bullet">A declaration that you sincerely believe that the use of the disputed material is not authorized by the copyright owner, its agent, or by law.</li><li data-list="bullet">A declaration that the information provided is accurate and that you are authorized to act on behalf of the copyright owner, under penalty of perjury.</li><li data-list="bullet">An electronic or physical signature.</li></ul><strong>1.2.</strong> When submitting a DMCA notification, attach all documentation or other evidence demonstrating that you are the copyright owner or an authorized representative thereof. Such materials are necessary to verify your claim and ensure its timely and efficient processing.<br/><strong>1.3.</strong> The subject line of any email submitting a DMCA notification shall include the phrase “Copyright Claim” to ensure the timely and efficient processing of the claim.<br/><strong>1.4.</strong> Any DMCA notice that does not include all the required elements may be rejected. Overgear reserves the right to request additional information before processing your notice.<br/><strong>1.5.</strong> All notices shall be submitted to the following designated contacts:<br/><strong>DMCA Agent:</strong> Overgear Legal Team<br/><strong>Email:</strong> <strong>legal@overgear.com</strong><br/><strong>Mail: </strong>Diagorou 4, Kermia Building, 3rd Floor, Office 304, 1097 Nicosia, Cyprus<br/><strong>1.6.</strong> Any person who knowingly makes a false or fraudulent claim of infringement, or who falsely represents that they are authorized to act on behalf of a copyright owner, shall be liable for all damages, costs and attorneys’ fees incurred by Overgear or any third party as a result of such misrepresentation, in accordance with 17 U.S.C. § 512(f).<br/><em>Under penalty of perjury, you affirm that all information provided in this notice is accurate. You acknowledge that any misrepresentation or false claim may subject you to legal liability under 17 U.S.C. § 512(f), including potential costs and attorney fees.</em><br/><br/><strong>2. Counter-Notice</strong><br/><strong>2.1. </strong>If your content has been removed based on a DMCA notice and you believe that the removal is in error, you may submit a counter-notice. Your counter-notice must include:<br/><ul><li data-list="bullet">Specify which content was removed and provide the URL where it was previously located.</li><li data-list="bullet">Your full contact details.</li><li data-list="bullet">A declaration that you sincerely believe that the content was removed in error.</li><li data-list="bullet">Agreement to the jurisdiction of the Federal District Court for the judicial district in which the User’s address is located, or, if the User’s address is outside the United States, for any judicial district in which Overgear may be found, and that the User will accept service of process from the person who provided the original notice or an agent of such person;.</li><li data-list="bullet">An electronic or physical signature.</li></ul>For copyright or intellectual property complaints that are not governed by the DMCA, Overgear may handle such complaints under applicable Cyprus law, EU law, the Digital Services Act where applicable, the Terms and Conditions, and Overgear’s internal content moderation and dispute resolution procedures.<br/><strong>2.2.</strong> Upon receiving a valid counter-notice, Overgear may forward it to the party that submitted the original notice. Unless Overgear receives notice that the original complainant has filed an action seeking a court order to restrain the affected User from engaging in the allegedly infringing activity, Overgear may restore or cease disabling access to the removed material not less than 10 (ten) and not more than 14 (fourteen) business days after receipt of the valid counter-notice, where applicable.<br/><br/><strong>3. Investigation and Enforcement Measures</strong><br/><strong>3.1.</strong> Upon receipt of a complete and valid copyright infringement notice, Overgear may investigate the claim and take appropriate action, which may include removing or disabling access to the allegedly infringing material without prior notice, notifying the affected User where appropriate, and taking further measures in accordance with this Policy, the User Agreement, and applicable law.<br/><strong>3.2.</strong> Overgear may suspend or terminate access to the Platform for Users who are determined to be repeat infringers or who repeatedly violate intellectual property rights, in accordance with the User Agreement and applicable law.<br/><strong>3.3.</strong> Overgear may, in appropriate circumstances, suspend or terminate Accounts of Users who are determined to be repeat infringers. In assessing repeat infringement, Overgear may consider valid infringement notices, counter-notices, withdrawals, successful disputes, court decisions, the nature and frequency of alleged infringements, and any evidence of abuse, fraud, or bad faith.<br/><strong>3.4.</strong> In addition to any rights or remedies under 17 U.S.C. § 512(f), Overgear may impose one or more of the following sanctions on any person who submits a materially false or fraudulent DMCA notice: <br/>(i) immediate suspension of the privilege to file DMCA notices for a period of not less than thirty (30) days; <br/>(ii) permanent revocation of “authorized representative” status;<br/>(iii) requirement to post a security deposit or bond before any future claims will be accepted; <br/>(iv) disclosure of the claimant’s identity and notice of the violation in a registry of non-compliant claimants; <br/>(v) submission of all relevant materials to law enforcement or regulatory agencies for further action.<br/><br/><strong>4. Safe Harbor</strong><br/><strong>4.1.</strong> In accordance with the safe harbor provisions of the DMCA, Overgear shall not be held liable for copyright infringements committed by Users, provided that the provisions of this Policy and the procedures outlined in the Overgear’s User Agreement are followed.<br/><strong>4.2</strong>. All trademarks, logos, and copyrighted materials owned by third parties that appear on our Platform remain the sole property of their respective owners. Overgear disclaims any ownership of, or affiliation with, such third-party intellectual property. Their appearance on the Platform is solely for identification and informational purposes.<br/><br/><strong>5. Final Provisions</strong><br/><strong>5.1.</strong> By using the Overgear Platform, you agree to abide by this Policy and the User Agreement. If you have any questions or require further information, please contact us <strong>legal@overgear.com.</strong><br/><strong>5.2.</strong> Overgear reserves the right to amend this Policy at any time. All updates become effective upon publication on the Platform.</div> </div> </div> </div> <style> #rec1031651006 .t-text{font-size:14px;color:#b3b6f5;font-family:'Montserrat';font-weight:400;}</style> </div> </div> <!--/allrecords--> <!-- Stat -->  
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body> </html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+ <html> <head> <meta charset="utf-8"/> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta content="width=device-width, initial-scale=1.0" name="viewport"/> <meta content="yd1Py5aT0MK74zLcNnrKq0ffo12-yfnZfYWPAs96NAI" name="google-site-verification"/> <!--metatextblock--> <title>Refund Policy</title> <meta content="https://info.overgear.com/legal/refund-policy" property="og:url"/> <meta content="Refund Policy" property="og:title"/> <meta content="" property="og:description"/> <meta content="website" property="og:type"/> <meta content="https://thb.tildacdn.one/tild3937-3362-4332-b864-326130373838/-/resize/504x/XQ0MN8GCPR2H14704216.jpg" property="og:image"/> <link href="/legal/refund-policy" rel="canonical"/> <!--/metatextblock--> <meta content="telephone=no" name="format-detection"/> <meta content="on" http-equiv="x-dns-prefetch-control"/> <link href="https://ws.tildacdn.com" rel="dns-prefetch"/> <link href="https://static.tildacdn.one" rel="dns-prefetch"/> <!--favicons--> <link href="https://static.tildacdn.one/tild3864-3961-4138-b438-366565313834/favicon.ico" rel="shortcut icon" type="image/x-icon"> <!--/favicons--> <!-- Assets -->  <link href="https://static.tildacdn.one/css/tilda-grid-3.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/ws/project5218026/tilda-blocks-page25659662.min.css?t=1779461908" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"> <link href="https://static.tildacdn.one/css/tilda-cover-1.0.min.css" media="all" onerror="this.loaderr='y';" rel="stylesheet" type="text/css"/> <link href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,500,700|Oswald:700&amp;subset=cyrillic,cyrillic-ext" rel="stylesheet" type="text/css"/>            <!-- Global Site Tag (gtag.js) - Google Analytics -->  </link></link></link>
+
+
+
+
+
+
+
+
+
+
+
+<style id="overgear-static-repair-v3">
+  .cky-modal,
+  .cky-overlay,
+  .cky-consent-container,
+  [data-vaul-overlay],
+  iframe[id^="_hj"],
+  div[class~="fixed"][class~="z-40"][class~="right-0"][class~="left-0"][class~="overflow-hidden"] {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  form span[aria-hidden="true"][class*="pointer-events-none"][class*="absolute"] {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    pointer-events: auto !important;
+  }
+</style>
+<script id="overgear-static-repair-v3">
+(function () {
+  var carouselState = new WeakMap();
+
+  function normalizeOvergearPath(rawHref) {
+    if (!rawHref) return "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
+
+    var url;
+    try {
+      url = new URL(rawHref, window.location.origin);
+    } catch (_) {
+      return rawHref;
+    }
+
+    var isLocal = url.origin === window.location.origin;
+    var isOvergear = /(^|\.)overgear\.com$/i.test(url.hostname);
+    if (!isLocal && !isOvergear) return rawHref;
+
+    var path = decodeURIComponent(url.pathname || "/");
+    path = path.replace(/\/+/g, "/");
+    if (path.startsWith("/en/")) path = path.slice(3);
+    if (path === "/en") path = "/";
+    if (path.startsWith("/info/legal/")) path = path.replace("/info/legal/", "/legal/");
+    if (path === "/info/about") path = "/about";
+    if (path === "/info/guarantees") path = "/guarantees";
+    if (path === "/auth/register ") path = "/auth/register%20";
+
+    if (path === "/" || path === "") return "/index.html" + url.search + url.hash;
+    if (!/\.html$/i.test(path)) {
+      if (!path.endsWith("/")) path += "/";
+      path += "index.html";
+    }
+    return path + url.search + url.hash;
+  }
+
+  function routeAnchor(anchor, event) {
+    var next = normalizeOvergearPath(anchor.getAttribute("href") || anchor.href);
+    if (!next || next === anchor.getAttribute("href")) return;
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.location.assign(next);
+  }
+
+  function rewriteInternalAnchors(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute("href") || "";
+      var next = normalizeOvergearPath(href);
+      if (!next || next === href) return;
+      if (next.charAt(0) === "/") {
+        anchor.setAttribute("href", next);
+        anchor.removeAttribute("target");
+        anchor.setAttribute("rel", "nofollow");
+      }
+    });
+  }
+
+  function setupCatalogMenu() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-testid="catalog-menu-button"], button[aria-label*="games menu" i]'));
+    if (!buttons.length) return;
+
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('div')).filter(function (element) {
+      if (!element.querySelector || !element.querySelector('a[href*="/games/"]')) return false;
+      var text = (element.textContent || "").toLowerCase();
+      var className = String(element.className || "");
+      return text.indexOf("world of warcraft") !== -1 && (
+        className.indexOf("fixed") !== -1 ||
+        className.indexOf("absolute") !== -1 ||
+        className.indexOf("z-") !== -1
+      );
+    });
+
+    var catalog = candidates.sort(function (a, b) {
+      return b.querySelectorAll('a[href*="/games/"]').length - a.querySelectorAll('a[href*="/games/"]').length;
+    })[0];
+    if (!catalog) return;
+
+    catalog.style.display = "none";
+    catalog.style.pointerEvents = "auto";
+
+    buttons.forEach(function (button) {
+      if (button.dataset.staticCatalogReady === "true") return;
+      button.dataset.staticCatalogReady = "true";
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var isHidden = catalog.style.display === "none" || window.getComputedStyle(catalog).display === "none";
+        catalog.style.display = isHidden ? "flex" : "none";
+        catalog.style.opacity = isHidden ? "1" : "";
+        catalog.style.visibility = isHidden ? "visible" : "";
+        catalog.style.zIndex = isHidden ? "999999" : "";
+      }, true);
+    });
+  }
+
+  function scrollWithHeaderOffset(element) {
+    if (!element) return;
+    var header = document.getElementById("header");
+    var offset = (header ? header.getBoundingClientRect().height : 76) + 18;
+    var top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function findCarouselTrack(button) {
+    var wrapper = button.closest(".relative");
+    while (wrapper && !wrapper.querySelector('[data-id="game-card"]')) {
+      wrapper = wrapper.parentElement ? wrapper.parentElement.closest(".relative") : null;
+    }
+    if (!wrapper) return null;
+
+    var tracks = Array.prototype.slice.call(wrapper.querySelectorAll('div[style*="translate3d"], div[style*="transform"]'));
+    var track = tracks.find(function (candidate) {
+      return candidate.querySelector && candidate.querySelector('[data-id="game-card"]');
+    });
+    if (!track) return null;
+    var viewport = track.parentElement;
+    return { wrapper: wrapper, viewport: viewport, track: track };
+  }
+
+  function getTranslateX(track) {
+    var inline = track.style.transform || "";
+    var match = inline.match(/translate3d\((-?\d+(?:\.\d+)?)px/i) || inline.match(/translateX\((-?\d+(?:\.\d+)?)px/i);
+    if (match) return Number(match[1]) || 0;
+    var computed = window.getComputedStyle(track).transform;
+    if (!computed || computed === "none") return 0;
+    var values = computed.match(/matrix\(([^)]+)\)/);
+    if (!values) return 0;
+    return Number(values[1].split(",")[4]) || 0;
+  }
+
+  function setupCarousel(info) {
+    if (!info || carouselState.has(info.wrapper)) return carouselState.get(info.wrapper);
+
+    var viewportWidth = info.viewport ? info.viewport.clientWidth : 0;
+    var trackWidth = info.track.scrollWidth;
+    var maxOffset = Math.max(0, trackWidth - viewportWidth);
+    var pageCount = Math.max(1, Math.ceil(maxOffset / Math.max(1, viewportWidth)) + 1);
+    var initialOffset = Math.abs(getTranslateX(info.track));
+    var initialPage = Math.min(pageCount - 1, Math.round(initialOffset / Math.max(1, viewportWidth)));
+
+    var state = {
+      page: Number.isFinite(initialPage) ? initialPage : 0,
+      pageCount: pageCount,
+      pageSize: Math.max(1, viewportWidth),
+      maxOffset: maxOffset,
+    };
+    carouselState.set(info.wrapper, state);
+    moveCarousel(info, 0);
+    return state;
+  }
+
+  function updateDots(wrapper, page) {
+    var dots = wrapper.querySelectorAll('button[aria-label^="Go to page"]');
+    dots.forEach(function (dot, index) {
+      dot.setAttribute("aria-current", index === page ? "page" : "false");
+      var classes = dot.className || "";
+      classes = classes.replace(/\bbg-brand-primary\b/g, "bg-neutral-3 hover:bg-neutral-4 cursor-pointer");
+      if (index === page) classes = classes.replace(/\bbg-neutral-3\b/g, "bg-brand-primary").replace(/\bhover:bg-neutral-4\b/g, "").replace(/\bcursor-pointer\b/g, "");
+      dot.className = classes.replace(/\s+/g, " ").trim();
+    });
+  }
+
+  function moveCarousel(info, nextPage) {
+    var state = carouselState.get(info.wrapper) || setupCarousel(info);
+    state.page = Math.max(0, Math.min(state.pageCount - 1, nextPage));
+    var offset = Math.min(state.maxOffset, state.page * state.pageSize);
+    info.track.style.transition = "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)";
+    info.track.style.transform = "translate3d(" + (-offset) + "px, 0px, 0px)";
+    updateDots(info.wrapper, state.page);
+  }
+
+  function handleCarouselButton(button, event) {
+    var info = findCarouselTrack(button);
+    if (!info) return false;
+    var state = setupCarousel(info);
+    var label = button.getAttribute("aria-label") || "";
+
+    if (/Go to page/i.test(label)) {
+      var target = Number((label.match(/\d+/) || [1])[0]) - 1;
+      moveCarousel(info, target);
+    } else if (/Previous/i.test(label) || /prev/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page - 1);
+    } else if (/Next/i.test(label) || /next/i.test(button.getAttribute("data-id") || "")) {
+      moveCarousel(info, state.page + 1);
+    } else {
+      return false;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) routeAnchor(anchor, event);
+
+    var button = event.target && event.target.closest ? event.target.closest("button") : null;
+    if (!button) return;
+
+    var text = (button.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^Explore All Deals$/i.test(text) || button.getAttribute("data-id") === "best-deals-discover-all") {
+      event.preventDefault();
+      event.stopPropagation();
+      var products = document.getElementById("sections-products");
+      if (products) {
+        var track = products.querySelector('div[style*="translate3d"], div[style*="transform"]');
+        if (track) {
+          track.style.transition = "transform 300ms ease";
+          track.style.transform = "translate3d(0px, 0px, 0px)";
+        }
+        products.querySelectorAll('[data-id="best-deals-offer"]').forEach(function (item) {
+          item.style.display = "";
+          item.style.visibility = "visible";
+        });
+      }
+      scrollWithHeaderOffset(products);
+      return;
+    }
+
+    if (handleCarouselButton(button, event)) return;
+  }, true);
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    event.preventDefault();
+    event.stopPropagation();
+
+    var search = form && form.querySelector ? form.querySelector('input[name="search"], input[aria-label="Search"]') : null;
+    if (search && search.value && search.value.trim()) {
+      window.location.assign("/index.html?search=" + encodeURIComponent(search.value.trim()));
+      return;
+    }
+
+    alert("Demo estatica: login, registro, carrito y pagos estan deshabilitados en esta copia local.");
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    rewriteInternalAnchors(document);
+    setupCatalogMenu();
+    document.querySelectorAll('[data-id="games-carousel-next"], [data-id="games-carousel-prev"]').forEach(function (button) {
+      var info = findCarouselTrack(button);
+      if (info) setupCarousel(info);
+    });
+
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes && mutation.addedNodes.forEach(function (node) {
+          if (node && node.nodeType === 1) rewriteInternalAnchors(node);
+        });
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+</head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-alias="legal/refund-policy" data-tilda-page-id="25659662" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="allrecords"> <!--header--> <header class="t-records" data-hook="blocks-collection-content-node" data-tilda-formskey="f7f08f7a54c48b2c100599f185218026" data-tilda-lazy="yes" data-tilda-page-id="25659862" data-tilda-project-country="CY" data-tilda-project-id="5218026" data-tilda-root-zone="one" id="t-header"> <div class="r t-rec t-rec_pt_0" data-animationappear="off" data-record-type="830" id="rec414193018" style="padding-top:0px; "> <!-- t830 --> <!-- @classes t-name t-name_xs t-descr t-descr_xs t-title t-text --> <div id="nav414193018marker"></div> <div class="t830" data-menu="yes" id="nav414193018"> <div class="t830__panel t830__panel_bg t830__panel_click t830__panel_close" style=""> <div class="t830__menu__content"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger t830__burger_mobile" type="button"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </button> <div class="t830__side"> <button aria-expanded="false" aria-label="Навигационное меню" class="t830__burger" style="" type="button"> <span style=""></span> <span style=""></span> <span style=""></span> <span style=""></span> </button> </div> </div> <div class="t830__panel-text t-descr t-descr_sm" style="">Help Center</div> </div> <div class="t830m__overlay"> <div class="t830m__overlay_bg" style=" "></div> </div> <div class="t830m t830m_bg t830m_close"> <div class="t830m__container"> <button aria-label="Закрыть меню" class="t830m__close-button t830m__close t830m__close_bg t830m_opened" type="button"> <div class="t830m__close_icon t830m__close_icon_none"> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> <span style="background-color:#000"></span> </div> </button> <div class="t830m__top t830m__top_addwrap"> <div class="t830m__wrap"> <div class="t830__logo__container"> <div class="t830__logo__content"> <a class="t830__logo" href=""> <img alt="Company" class="t830__logo__img" imgfield="img" src="https://static.tildacdn.one/tild6564-3164-4265-b337-346531653438/og-logo.png" style="max-width: 200px;"/> </a> </div> </div> <div class="t830m__menu"> <div class="t830m__list"> <div class="t830m__list-item"> <div class="t830m__list-title t830m__menu-item"> <a class="t830m__list-title-link t-menu__link-item t-descr" data-menu-item-number="1" href="">
+BACK TO OVERGEAR
+</a> </div> </div> <div class="t830m__list-item"> <div class="t830m__list-title t830m__list-title_toggle"> <div class="t830m__list-title-text t-descr t830m__list-title-text_color">
+Legal Information
+</div> </div> <div class="t830m__submenu"> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="1" href="https://info.overgear.com/legal/user-agreement">
+Terms and Conditions
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="2" href="https://info.overgear.com/legal/privacy-policy">
+Privacy Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="3" href="https://info.overgear.com/legal/contacts">
+Contact Us
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="4" href="https://info.overgear.com/legal/cookie-policy">
+Cookie Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="5" href="https://info.overgear.com/legal/refund-policy">
+Refund Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="6" href="https://info.overgear.com/legal/credential-on-file">
+Credential on File
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="7" href="https://info.overgear.com/bonus-policy">
+Bonus Policy
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="8" href="https://info.overgear.com/dmca">
+DMCA
+</a> </div> <div class="t830m__submenu-item"> <a class="t-menusub__link-item t-descr" data-menu-item-number="9" href="https://info.overgear.com/legal/content-moderation-policy">
+Content Moderation Policy
+</a> </div> </div> </div> </div> </div> </div> <div class="t830m__textwrapper"> <div class="t830m__text t-descr" field="text">Privacy</div> </div> </div> </div> </div> </div> <style>#rec414193018 .t830m{background-color:#1a1c3e;}#rec414193018 .t830m__close{background-color:#1a1c3e;}#rec414193018 .t830__panel{background-color:#1a1c3e;}@media screen and (max-width:1200px){#rec414193018 .t830m.t830m_bg{background-color:#1a1c3e;}#rec414193018 .t830m__close.t830m__close_bg{background-color:#1a1c3e;}#rec414193018 .t830__panel.t830__panel_bg{background-color:#1a1c3e;}}</style>   <style>#rec414193018 .t-menu__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;position:relative;}#rec414193018 .t-menu__link-item.t-active::after{content:'';position:absolute;left:0;-webkit-transition:all 0.3s ease;transition:all 0.3s ease;opacity:1;width:100%;height:100%;bottom:-0px;border-bottom:0px solid #0000FF;-webkit-box-shadow:inset 0px -1px 0px 0px #0000FF;-moz-box-shadow:inset 0px -1px 0px 0px #0000FF;box-shadow:inset 0px -1px 0px 0px #0000FF;}@media (hover:hover){#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:0.6 !important;}}#rec414193018 .t-menu__link-item:not(.t-active):not(.tooltipstered):focus-visible{color:#ffffff !important;opacity:0.6 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menu__link-item,#rec414193018 .t-menu__link-item.t-active{opacity:1 !important;}}</style> <style>#rec414193018 .t-menusub__link-item{-webkit-transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;transition:color 0.3s ease-in-out,opacity 0.3s ease-in-out;}#rec414193018 .t-menusub__link-item.t-active{color:#ffffff !important;}#rec414193018 .t-menusub__link-item:not(.t-active):not(.tooltipstered):hover{color:#ffffff !important;opacity:1 !important;}@supports (overflow:-webkit-marquee) and (justify-content:inherit){#rec414193018 .t-menusub__link-item,#rec414193018 .t-menusub__link-item.t-active{opacity:1 !important;}}</style> <style> #rec414193018 .t830__panel-text{color:#9195d6;font-family:'Montserrat';font-weight:400;}#rec414193018 .t830__logo__text{color:#ffffff;font-weight:400;}@media screen and (min-width:480px){#rec414193018 .t830__logo__text{font-size:28px;}}#rec414193018 .t830m__list-title-text{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t830m__list-title-link{font-size:14px;color:#9195d6;font-family:'Montserrat';font-weight:700;text-transform:uppercase;}#rec414193018 a.t-menusub__link-item{font-size:14px;color:#9195d6;font-weight:500;}#rec414193018 .t830m__text{color:#9195d6;font-family:'Montserrat';}</style> <style> #rec414193018 .t830__logo{font-size:28px;color:#ffffff;font-weight:400;}</style> <style>#rec414193018 .t830m {box-shadow:0px 1px 3px rgba(0,0,0,0);}</style> </div> </header> <!--/header--> <div class="r t-rec t-rec_pt_90 t-rec_pb_15" data-record-type="60" id="rec414190232" style="padding-top:90px;padding-bottom:15px; "> <!-- T050 --> <div class="t050"> <div class="t-container t-align_left"> <div class="t-col t-col_12"> <div class="t050__title t-title t-title_xxl" field="title"><strong>OVERGEAR REFUND POLICY</strong></div> </div> </div> </div> <style> #rec414190232 .t050__uptitle{text-transform:uppercase;}#rec414190232 .t050__title{color:#ffffff;text-transform:uppercase;}@media screen and (min-width:900px){#rec414190232 .t050__title{font-size:44px;}}</style> </div> <div class="r t-rec t-rec_pt_0 t-rec_pb_60" data-record-type="106" id="rec414190233" style="padding-top:0px;padding-bottom:60px; "> <!-- T004 --> <div class="t004"> <div class="t-container"> <div class="t-col t-col_12"> <div class="t-text t-text_md" field="text"><div data-customstyle="yes" style="line-height: 18px;">Last Updated: May 22, 2026<br/><br/><strong>1. General Provisions</strong><br/>This Refund Policy sets out the rules for refunds, partial refunds, bonus compensation, and other remedies for Orders placed on the Platform. Refund requests are reviewed individually based on the Order terms, available evidence, Seller performance, the nature of the Seller Services or Goods, the Terms and Conditions, this Refund Policy, payment provider rules, and applicable law. Subject to applicable law, Overgear determines the appropriate outcome after reviewing the relevant circumstances and evidence.<br/><br/><strong>2. Methods and Timeframes for Refunds</strong><br/>Approved refunds are administered through the Platform’s internal transaction accounting functionality and, where applicable, processed back to the original payment method used for the relevant purchase.<br/>Where technically available and permitted by applicable law and payment provider rules, Overgear may reflect an approved refund amount in the Buyer’s Profile for use on the Platform. Such amount may be used solely for future purchases on the Platform, has no cash value outside the Platform, is not transferable to another User, and does not constitute a bank account, payment account, deposit account, electronic money, stored-value product, or general-purpose payment instrument.<br/>Upon the Buyer’s request, and where permitted by applicable payment provider rules, technical limitations and applicable law, an approved refund may be processed back to the original payment method used for the relevant purchase. It may take up to 12 (twelve) business days from the moment the refund request is raised by Customer Support to initiate the refund in the relevant payment system. Once initiated, refunds to the original payment method may take between 1 (one) and 14 (fourteen) business days to appear in the Buyer’s account, depending on the payment provider, issuing bank or payment method.<br/><br/><strong>3. Grounds for Refunds</strong><br/>You may request a refund in accordance with this Refund Policy under the following circumstances:<br/><ul><li data-list="bullet">Your Order was canceled.</li><li data-list="bullet">The service provided was of extremely poor quality (subject to careful investigation and decision by Overgear).</li><li data-list="bullet">An arbitration ticket was raised on the Order, and a decision for a refund or partial refund was made by the Overgear Arbitration team.</li></ul>We structure refunds based on service categories:<br/><strong>3.1. Boosting Services (Seller Services):</strong><br/><ul><li data-list="bullet">The service was not delivered on time or was partially completed.</li><li data-list="bullet">The Seller harmed the Buyer’s Gaming Account through the use of prohibited programs or improper conduct (e.g., bans, loss of status, in-game penalties).</li><li data-list="bullet">The Seller used resources or altered Gaming Account details without Buyer consent.</li></ul><em>Note: If you identify these issues, please immediately report them to our Customer Support team.</em><br/><strong>3.2. In-game Currency (Goods):</strong><br/><ul><li data-list="bullet">The Order was not fully delivered within the specified timeframe.</li><li data-list="bullet">The Seller failed to inform the Buyer of significant risks leading to Gaming Account restrictions.</li><li data-list="bullet">Currency was obtained fraudulently or through prohibited methods.</li></ul><strong>3.3. RNG-Based Services / Random Farm Services:</strong><br/>Certain Seller Services may depend on random in-game mechanics, drop rates, auction house or market availability, raid or dungeon outcomes, matchmaking, third-party game mechanics, or other circumstances outside the direct control of the Seller or Overgear (“RNG-Based Services”).<br/>For RNG-Based Services, the absence of a specific item, mount, drop, reward, or other desired final result does not automatically entitle the Buyer to a full refund, unless the applicable Offer expressly guaranteed such specific result.<br/>When reviewing refund requests for RNG-Based Services, Overgear may take into account the actual progress and efforts already made, including, without limitation:<br/><ul><li data-list="bullet">time spent by the Seller;</li><li data-list="bullet">completed in-game attempts, farming activities, runs, or similar performance actions;</li><li data-list="bullet">auction house or in-game market monitoring;</li><li data-list="bullet">character/account progress or development;</li><li data-list="bullet">consumed in-game resources;</li><li data-list="bullet">third-party or market-related costs reasonably incurred in connection with the Order;</li><li data-list="bullet">evidence uploaded by the Seller or available in the Platform records.</li></ul>Depending on the circumstances and evidence available, Overgear may issue a full refund, partial refund, bonus compensation, or refuse a refund. Any partial refund may be reduced to reflect the documented progress, efforts, costs, and resources already invested in the performance of the Order.<br/><br/><strong>4. Situations Where Refunds Are Not Possible</strong><br/>Refunds will not be provided in the following cases:<br/><ul><li data-list="bullet">The Order was mistakenly placed by the Buyer, and the service has already been delivered.</li><li data-list="bullet">The Buyer initiated a chargeback through their payment provider without first contacting Overgear Customer Support.</li><li data-list="bullet">The refund request is due to market price changes after purchase.</li><li data-list="bullet">The Buyer's Gaming Account faced penalties (e.g., bans, restrictions) due to their own actions (use of bots, prohibited software, toxic behavior, etc.).</li><li data-list="bullet">The Buyer logged into their Gaming Account during a boosting service without prior agreement with the Seller.</li><li data-list="bullet">The Order relates to RNG-Based Services, the Seller has made reasonable and documented attempts or progress in accordance with the Order terms, and the refund request is based solely on the fact that a specific random item, drop, mount, reward, or outcome was not obtained, unless such specific result was expressly guaranteed in the applicable Offer.</li></ul><strong>5. Contacting Sellers Before Requesting a Refund</strong><br/>Before contacting Overgear Customer Support or Overgear Arbitration, we recommend reaching out directly to the Seller to amicably resolve the issue. This can speed up resolution and potentially avoid third-party intervention.<br/><br/><strong>6. Refund Request Procedure</strong><br/>To submit a refund request, please contact Overgear Customer Support by a specialized button on your Order page or via our Online Chat on Website.<br/><ul><li data-list="bullet"><strong>Standard Refunds:</strong> If your refund request is approved and is not related to an arbitration case, funds will be credited to your Overgear Account balance as soon as the refund is confirmed.</li><li data-list="bullet"><strong>Refunds Requiring Arbitration:</strong> In cases where an arbitration process is necessary (e.g., due to disputes or extremely poor service quality), please allow 7 (seven) to 14 (fourteen) business days for an investigation. This timeframe is indicative and may be extended depending on the complexity and specific circumstances of the case.</li><li data-list="bullet">Once funds have been credited to your Overgear Account balance, if you wish to transfer them back to your original payment method, please submit an additional request through our Customer Support team. Refunds to the original payment method are subject to payment provider rules, technical availability, compliance checks and applicable law.</li></ul><strong>7. Arbitration Proceedings</strong><br/>If a dispute with a Seller cannot be resolved directly, you may submit an arbitration request via our Customer Support team. Our Overgear Arbitration team will review your case within <strong>7 (seven) to 14 (fourteen)</strong> business days and will issue 1 (one) of the following decisions:<br/><ul><li data-list="bullet">A full refund;</li><li data-list="bullet">A partial refund;</li><li data-list="bullet">A refusal of refund (with detailed reasons provided).</li></ul><strong>8. Refunds to Original Payment Method</strong><br/>Refunds to the original payment method are subject to the following rules:<br/><ul><li data-list="bullet">Refunds can only be processed to the original payment account used for the purchase.</li><li data-list="bullet">No fees are charged for processing refunds – you will receive exactly the amount initially paid (including any fees deducted at the time of the transaction).</li><li data-list="bullet">Once initiated, refunds to your original payment method may take between <strong>1 (one) and 14 (fourteen) </strong>business days to reflect in your Account, depending on your payment provider.</li></ul><strong>9. Overgear Pricing Policy</strong><br/>Overgear is committed to offering competitive prices for our Services. Please note that prices may fluctuate due to market conditions and are subject to change without prior notice. If the price of a product or service drops after your purchase, Overgear is not obligated to refund the price difference. However, as a gesture of goodwill, we may offer non-monetary compensation such as priority support or other perks. For any inquiries regarding this matter, please contact our Customer Support team via Online Chat on Website.<br/><br/><strong>10. Additional Notes</strong><br/><ul><li data-list="bullet">For any further inquiries or clarifications regarding this Refund Policy, please contact our Customer Support team at <strong>support@overgear.com</strong> or via Online Chat on our Website.</li><li data-list="bullet">Please note that standard refunds (not involving arbitration) may be processed faster than the above-mentioned timeframes, in accordance with Overgear’s internal processes.</li><li data-list="bullet">Throughout this Refund Policy, references to approved refund amounts reflected in a Buyer’s Profile, account records, balance, or similar interface terms mean only internal transaction accounting records used for refund administration within the Platform. They do not constitute a bank account, payment account, deposit account, electronic money account, stored-value product, or any other regulated payment or financial product.</li><li data-list="bullet">This Refund Policy is subject to periodic updates. Please review this document regularly to stay informed about any changes.</li></ul><em>By requesting or accepting a refund under this Refund Policy, Users expressly acknowledge and agree that Overgear’s sole obligations and liabilities are those expressly set forth herein, and that Overgear shall have no further liability for any loss, damage, or claim beyond the refund remedy provided.</em></div></div> </div> </div> </div> <style> #rec414190233 .t-text{font-size:14px;color:#b3b6f5;font-family:'Montserrat';font-weight:400;}</style> </div> <div class="r t-rec" data-animationappear="off" data-record-type="160" id="rec414190234" style=" "> <!-- T148 --> <!-- cover --> <div bgimgfield="img" class="t-cover" id="recorddiv414190234" style="height:350px;background-image:url('https://thb.tildacdn.one/tild3937-3362-4332-b864-326130373838/-/resize/20x/XQ0MN8GCPR2H14704216.jpg');"> <div class="t-cover__carrier" data-content-cover-bg="https://static.tildacdn.one/tild3937-3362-4332-b864-326130373838/XQ0MN8GCPR2H14704216.jpg" data-content-cover-height="350px" data-content-cover-id="414190234" data-content-cover-parallax="" data-content-use-image-for-mobile-cover="" data-display-changed="true" id="coverCarry414190234" itemscope="" itemtype="http://schema.org/ImageObject" style="height:350px;background-attachment:scroll; "><meta content="https://static.tildacdn.one/tild3937-3362-4332-b864-326130373838/XQ0MN8GCPR2H14704216.jpg" itemprop="image"/></div> <div class="t-cover__filter" style="height:350px;background-image: linear-gradient(to bottom, rgba(44,43,94,1), rgba(44,43,94,0.70));"></div> <div class="t148"> <div class="t-container_100"> <div class="t-cover__wrapper t-valign_bottom" style="height:350px;"> </div> </div> </div> </div> </div> </div> <!--/allrecords--> <!-- Stat -->  
+<script>
+// Parche QA para revivir la interactividad del banner de cookies
+document.addEventListener("DOMContentLoaded", function() {
+    var banner = document.querySelector(".cky-consent-container");
+    if (banner) {
+        var btns = banner.querySelectorAll(".cky-btn, .cky-banner-btn-close");
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function(e) {
+                e.preventDefault();
+                banner.style.transition = "opacity 0.3s ease";
+                banner.style.opacity = "0";
+                setTimeout(function() {
+                    banner.style.display = "none";
+                }, 300);
+            });
+        });
+    }
+});
+</script>
+
+</body> </html>
