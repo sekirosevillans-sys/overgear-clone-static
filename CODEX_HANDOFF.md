@@ -264,3 +264,19 @@ El usuario pidio subir todo este proyecto a un nuevo repo de GitHub.
   - Si aparece un problema parecido al de Overgear, cargar primero `static-clone-repair`.
   - Para subir a Hostinger, cargar `hostinger-mcp-static-deploy` y no imprimir el token del `mcp_config.json`.
   - Mantener este archivo actualizado con cada accion importante.
+
+## 2026-05-26 18:21 - Codex
+
+- Goal:
+  - Instalar globalmente las 4 skills creadas para que las puedan leer distintos agentes locales.
+- Rutas globales instaladas:
+  - `C:\Users\gegeusus\.codex\skills\`
+  - `C:\Users\gegeusus\.agents\skills\`
+  - `C:\Users\gegeusus\.gemini\skills\`
+  - `C:\Users\gegeusus\.config\opencode\skills\`
+  - `C:\Users\gegeusus\.pi\agent\skills\`
+- Verificacion:
+  - Comparacion SHA256: todas las copias instaladas coinciden con la fuente maestra.
+  - `quick_validate.py`: las 20 instalaciones validaron correctamente.
+- Notes for Antigravity/Gemini:
+  - Reiniciar o recargar el agente/IDE para que detecte las nuevas skills.
