@@ -224,3 +224,19 @@ El usuario pidio subir todo este proyecto a un nuevo repo de GitHub.
   - aclara que marcas, imagenes y contenido pueden pertenecer a sus respectivos duenos.
 - `.gitignore`
   - ignora archives, logs, envs, claves y ruido de sistema/editor.
+
+### Resultado GitHub
+
+- Repo creado:
+  - `https://github.com/sekirosevillans-sys/overgear-clone-static`
+- Visibilidad:
+  - `PUBLIC`
+- Rama principal:
+  - `main`
+- Commit inicial:
+  - `a8183c6 Initial static Overgear clone`
+- Remote local:
+  - `origin https://github.com/sekirosevillans-sys/overgear-clone-static.git`
+- Verificacion GitHub:
+  - `README.md` accesible por API.
+  - `CODEX_HANDOFF.md` accesible por API.
