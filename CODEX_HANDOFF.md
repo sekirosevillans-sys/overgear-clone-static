@@ -240,3 +240,27 @@ El usuario pidio subir todo este proyecto a un nuevo repo de GitHub.
 - Verificacion GitHub:
   - `README.md` accesible por API.
   - `CODEX_HANDOFF.md` accesible por API.
+
+## 2026-05-26 18:19 - Codex
+
+- Goal:
+  - Convertir el trabajo realizado en skills reutilizables y separadas para que Codex, agentes locales y Gemini/Antigravity puedan repetir el proceso con mejor consistencia.
+- Skills creadas:
+  - `static-clone-repair`: reparar clones estaticos scrapeados con botones, carouseles, CTAs, overlays o enlaces rotos.
+  - `hostinger-mcp-static-deploy`: desplegar sitios estaticos usando el MCP local de Hostinger sin exponer tokens.
+  - `antigravity-handoff`: coordinar trabajo entre Codex y Antigravity/Gemini mediante `CODEX_HANDOFF.md`.
+  - `github-project-publisher`: preparar, publicar y verificar proyectos locales en repos publicos/profesionales de GitHub.
+- Rutas instaladas:
+  - `C:\Users\gegeusus\.codex\skills\`
+  - `C:\Users\gegeusus\.agents\skills\`
+  - `C:\Users\gegeusus\.gemini\skills\`
+  - Fuente maestra generada: `C:\Users\gegeusus\Awesome_AI_Agent_Skills\Master\`
+- Recursos agregados:
+  - `static-clone-repair\scripts\qa_static_clone.py`
+  - referencias/checklists para reparacion Overgear-style, deploy Hostinger MCP, handoff y publicacion GitHub.
+- Verificacion:
+  - `quick_validate.py` paso correctamente para las 4 skills en `.codex`, `.agents` y `.gemini`.
+- Notes for Antigravity/Gemini:
+  - Si aparece un problema parecido al de Overgear, cargar primero `static-clone-repair`.
+  - Para subir a Hostinger, cargar `hostinger-mcp-static-deploy` y no imprimir el token del `mcp_config.json`.
+  - Mantener este archivo actualizado con cada accion importante.
